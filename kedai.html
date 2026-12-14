@@ -48,12 +48,12 @@
 input[type=text],input[type=number]{width:100%}
 </style></head><body>
 <div class="top"><h1>🐟 Kedai MZZ <span class="live">● LIVE</span></h1><p>Page kedai — jangan share link ni kat customer. Link customer: ciknon.github.io/order/</p>
-<p id="conn" class="muted" style="color:#d1f0d1">⚠️ Anon key belum paste — tunjuk order dari browser ni sahaja. Paste key kat Setting.</p></div>
+<p id="conn" class="muted" style="color:#d1f0d1">Menyambung ke Supabase…</p></div>
 
 <div class="stats">
 <div class="stat"><b id="sBaru">0</b><span>Order Baru</span></div>
 <div class="stat"><b id="sHari">0</b><span>Order Hari Ini</span></div>
-<div class="stat"><b id="sJual">RM 0.00</b><span>Jualan Hari Ini</span></div>
+<div class="stat"><b id="sJual">RM 0</b><span>Jualan Hari Ini</span></div>
 <div class="stat"><b id="sSemua">0</b><span>Semua Order</span></div>
 </div>
 
@@ -62,7 +62,7 @@ input[type=text],input[type=number]{width:100%}
 <div id="vOrder">
 <div class="controls"><select id="fStatus" onchange="renderOrders()"><option>Semua</option><option>Baru</option><option>Sediakan</option><option>Siap</option><option>Selesai</option></select>
 <button onclick="loadOrders()">🔄 Refresh</button><button onclick="toggleBunyi()" id="bunyiBtn">🔔 Bunyi: ON</button></div>
-<div id="orders"><p style="padding:0 14px">Belum ada order.</p></div>
+<div id="orders"></div>
 </div>
 
 <div id="vBarang" style="display:none">
@@ -98,7 +98,7 @@ create policy "padam order" on orders for delete using (true);</pre>
 <script>
 const SUPABASE_URL="https://jqafaqviyhxfuresftfa.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj";
-const USE_SUPABASE=SUPABASE_ANON_KEY!=="sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj";
+const USE_SUPABASE=SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.length>20;
 let sb=null; if(USE_SUPABASE){ sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); }
 let orders=[], products=JSON.parse(localStorage.getItem('mzz_products')||'null')||[
 {id:'kembung',nama:'Ikan Kembung',harga:12,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=80'},
