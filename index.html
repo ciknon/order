@@ -56,7 +56,7 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 </style></head>
 <body>
 <div class="pageSwitch">
-<span style="position:absolute;top:4px;right:10px;font-size:11px;color:#bfe3c8;font-weight:700">v2.6 • 14 Dis 2026</span>
+<span style="position:absolute;top:4px;right:10px;font-size:11px;color:#bfe3c8;font-weight:700">v2.7 • 14 Dis 2026</span>
 <button id="btnPageCustomer" class="on" onclick="showPage('customer')">🛒 PAGE CUSTOMER</button>
 <button id="btnPageKedai" onclick="showPage('kedai')">🧑‍🍳 PAGE KEDAI</button>
 </div>
@@ -70,7 +70,7 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 
 <div class="bar"><div><b id="cartInfo">Troli kosong</b><div id="cartTotal" class="muted" style="color:#ddd">RM 0.00</div></div><button onclick="openCart()">Lihat Troli →</button></div>
 
-<div class="sheet" id="sheet"><div class="panel"><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Troli</h2><button onclick="closeCart()">✕</button></div><div id="cartList"></div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button onclick="closeCart()" style="background:#111;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;font-size:16px">← Back</button><h2 style="margin:0">Troli</h2><button onclick="closeCart()" style="background:#eee;border:0;padding:10px 14px;border-radius:12px;font-size:18px">✕</button></div><div id="cartList"></div>
 <div><label>Jenis</label><select id="jenis"><option value="Pickup">Pickup - Percuma</option><option value="Delivery">Delivery - RM5</option></select>
 <label>Nama *</label><input id="nama" placeholder="Nama penuh">
 <label>No Phone *</label><input id="phone" placeholder="01X-XXXXXXX">
@@ -78,11 +78,12 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <label>Nota</label><textarea id="nota" placeholder="cth: ikan siang siap, potong 2"></textarea>
 <div style="display:flex;justify-content:space-between;margin-top:14px"><b>Jumlah</b><b id="grand">RM 0.00</b></div>
 <button class="add" style="padding:14px;font-size:16px" onclick="hantar()">✅ Hantar Order via WhatsApp</button>
+<button onclick="closeCart()" style="width:100%;margin-top:10px;background:#fff;border:1px solid #ddd;padding:14px;border-radius:12px;font-weight:800;font-size:16px">← Kembali ke Kedai</button>
 <p class="muted">Lepas tekan, WhatsApp akan terbuka dengan mesej order lengkap ke kedai. Order ni juga simpan dalam Order Saya kat phone ni.</p></div></div></div>
 
 
-<div class="sheet" id="popSheet"><div class="panel" id="popPanel" style="max-height:92vh">
-<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 id="popNama" style="margin:0">Barang</h2><div id="popKat" class="muted"></div></div><button onclick="closePop()" style="font-size:20px;background:none;border:0">✕</button></div>
+<div class="sheet" id="popSheet" onclick="if(event.target===this)closePop()"><div class="panel" id="popPanel" style="max-height:92vh">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 id="popNama" style="margin:0">Barang</h2><div id="popKat" class="muted"></div></div><button onclick="closePop()" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800">← Back</button><button onclick="closePop()" style="font-size:20px;background:none;border:0">✕</button></div>
 <img id="popImg" style="width:100%;height:200px;object-fit:cover;border-radius:14px;margin-top:10px">
 <div id="popBody"></div>
 <div style="display:flex;justify-content:space-between;margin-top:14px"><b>Jumlah</b><b id="popTotal" style="font-size:20px;color:#0f7a3d">RM 0.00</b></div>
@@ -123,9 +124,9 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <button style="background:#0f7a3d;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:14px" onclick="simpanSetting()">💾 Simpan Setting</button><p id="setMsg" class="muted"></p></div>
 <div style="background:#fff;margin:14px;border-radius:18px;padding:16px">
 <h3>📋 Version — senang trace</h3>
-<p class="muted" style="margin:4px 0 10px">Version sekarang: <b style="color:#0f7a3d;font-size:18px">v2.6</b> • 14 Dis 2026</p>
-<div style="font-size:14px;line-height:1.7">
-<div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.6</b> <span class="muted">• 14 Dis 2026</span><br>Each = biji penuh (floor). RM5 telur -&gt; 12 biji RM4.80. Weight ikan kekal perpuluhan.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.5</b> <span class="muted">• 14 Dis 2026</span><br>2 page asing dalam 1 file: PAGE CUSTOMER + PAGE KEDAI. Function asing showPage / showKedaiTab.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.4</b> <span class="muted">• 14 Dis 2026</span><br>20 barang contoh: ikan, sayur, barang basah, barang kering. Variant telur 5 jenis.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.3</b> <span class="muted">• 14 Dis 2026</span><br>Popup Loyverse: variant grid, tab Berat / Harga (RM).</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.2</b> <span class="muted">• 14 Dis 2026</span><br>Setting kedai: nama, WhatsApp, caj delivery. Sync Supabase.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.1</b> <span class="muted">• 14 Dis 2026</span><br>Barang: variant harga, kategori taip baru, gambar auto-resize 800px.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.0</b> <span class="muted">• 14 Dis 2026</span><br>Gabung customer + kedai dalam 1 file untuk test.</div>
+<p class="muted" style="margin:4px 0 10px">Version sekarang: <b style="color:#0f7a3d;font-size:18px">v2.7</b> • 14 Dis 2026</p>
+<div style="font-size:14px;line-height:1.7"><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.7</b> <span class="muted">• 14 Dis 2026</span><br>Troli boleh Back: butang ← Back atas + bawah, klik luar troli untuk tutup, butang Back phone tutup troli dulu (tak terus keluar page). Popup barang pun sama.</div>
+<div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.7</b> <span class="muted">• 14 Dis 2026</span><br>Each = biji penuh (floor). RM5 telur -&gt; 12 biji RM4.80. Weight ikan kekal perpuluhan.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.5</b> <span class="muted">• 14 Dis 2026</span><br>2 page asing dalam 1 file: PAGE CUSTOMER + PAGE KEDAI. Function asing showPage / showKedaiTab.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.4</b> <span class="muted">• 14 Dis 2026</span><br>20 barang contoh: ikan, sayur, barang basah, barang kering. Variant telur 5 jenis.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.3</b> <span class="muted">• 14 Dis 2026</span><br>Popup Loyverse: variant grid, tab Berat / Harga (RM).</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.2</b> <span class="muted">• 14 Dis 2026</span><br>Setting kedai: nama, WhatsApp, caj delivery. Sync Supabase.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.1</b> <span class="muted">• 14 Dis 2026</span><br>Barang: variant harga, kategori taip baru, gambar auto-resize 800px.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.0</b> <span class="muted">• 14 Dis 2026</span><br>Gabung customer + kedai dalam 1 file untuk test.</div>
 </div>
 <p class="muted" style="margin-top:10px">Cara guna: setiap kali aku bagi file baru, version kat atas ni naik. Kalau phone kau tunjuk version lama, maksudnya phone kau masih simpan file lama — hard refresh / tutup tab buka baru.</p>
 </div></div>
@@ -133,7 +134,7 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <audio id="beepKedai" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
 
 <script>
-const APP_VERSION='v2.6'; const APP_CHANGELOG='Each floor + Weight ikan + 2 page gabung'; console.log('Ciknon Order', APP_VERSION);
+const APP_VERSION='v2.7'; const APP_CHANGELOG='Each floor + Weight ikan + 2 page gabung'; console.log('Ciknon Order', APP_VERSION);
 
 
 // ===== PAGE SWITCH: 2 PAGE ASING DALAM 1 FILE =====
@@ -325,8 +326,9 @@ function addToCart(id){let p=products.find(x=>x.id==id);let qty=1;if(p.unit=='kg
 let ex=cart.find(x=>x.id==id);if(ex)ex.qty+=qty;else cart.push({id:p.id,nama:p.nama,harga:p.harga,unit:p.unit,qty});saveCart();alert(p.nama+' masuk troli');}
 function saveCart(){localStorage.setItem('ciknon_cart',JSON.stringify(cart));renderCartBar()}
 function renderCartBar(){let n=cart.reduce((a,b)=>a+b.qty,0);let t=cart.reduce((a,b)=>a+b.harga*b.qty,0);document.getElementById('cartInfo').textContent=n? n+' item dalam troli':'Troli kosong';document.getElementById('cartTotal').textContent=money(t)}
-function openCart(){renderCartList();document.getElementById('sheet').classList.add('open')}
-function closeCart(){document.getElementById('sheet').classList.remove('open')}
+function openCart(){renderCartList();document.getElementById('sheet').classList.add('open');try{history.pushState({sheet:'cart'},'');}catch(e){}}
+window.addEventListener('popstate',function(){let c=document.getElementById('sheet');if(c&&c.classList.contains('open')){c.classList.remove('open');}let ps=document.getElementById('popSheet');if(ps&&ps.classList.contains('open')){ps.classList.remove('open');}});
+function closeCart(){document.getElementById('sheet').classList.remove('open');try{if(history.state&&history.state.sheet=='cart')history.back();}catch(e){}}
 function renderCartList(){let jenis=document.getElementById('jenis').value;let del=jenis=='Delivery'?5:0;let sub=cart.reduce((a,b)=>a+b.harga*b.qty,0);
 document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<div class="row"><div style="flex:1"><b>${c.nama}</b><div class="muted">${money(c.harga)} / ${c.unit} × ${c.qty} ${c.unit}</div></div><b>${money(c.harga*c.qty)}</b><button onclick="delItem(${i})">🗑️</button></div>`).join('')||'<p>Troli kosong</p>';
 document.getElementById('grand').textContent=money(sub+del)}
