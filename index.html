@@ -70,10 +70,17 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 .barangRow .bDetail{flex:1;min-width:0}
 .barangRow .bDetail b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barangRow .bDetail .muted{font-size:13px}
+
+/* --- Edit barang dalam Troli (v3.4) --- */
+.cartEditSheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:120}
+.cartEditSheet.open{display:flex}
+.cartEditSheet .box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px}
+.cartEditRow{display:flex;gap:10px;align-items:end}
+.cartEditRow .qtyBtn{width:48px;height:48px;font-size:24px;border-radius:12px;border:1px solid #ddd;background:#f7f7f7}
 </style></head>
 <body>
 <div class="pageSwitch">
-<span style="position:absolute;top:4px;right:10px;font-size:11px;color:#bfe3c8;font-weight:700">v3.1 • 14 Dis 2026</span>
+<span style="position:absolute;top:4px;right:10px;font-size:11px;color:#bfe3c8;font-weight:700">v3.4 • 14 Dis 2026</span>
 <button id="btnPageCustomer" class="on" onclick="showPage('customer')">🛒 PAGE CUSTOMER</button>
 <button id="btnPageKedai" onclick="showPage('kedai')">🧑‍🍳 PAGE KEDAI</button>
 </div>
@@ -171,17 +178,26 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <button style="background:#0f7a3d;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:14px" onclick="simpanSetting()">💾 Simpan Setting</button><p id="setMsg" class="muted"></p></div>
 <div style="background:#fff;margin:14px;border-radius:18px;padding:16px">
 <h3>📋 Version — senang trace</h3>
-<p class="muted" style="margin:4px 0 10px">Version sekarang: <b style="color:#0f7a3d;font-size:18px">v3.1</b> • 14 Dis 2026</p>
-<div style="font-size:14px;line-height:1.7"><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.1</b> <span class="muted">• 14 Dis 2026</span><br>Contoh hidup: Telur Gred B 40 sen by Each (1 biji RM0.40 / 10 biji RM4.00 / 1 papan RM12.00) dan Ikan Kembung RM16.00 by Weight (1 kg RM16.00 / 500 g RM8.00). Tab Barang jadi List terus, +Tambah Item baru keluar form, tekan gambar = tukar gambar.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.1</b> <span class="muted">• 14 Dis 2026</span><br>Cara Jual tinggal 2 je: Weight atau Each. Buang "Dua-dua boleh". Pilih cara baru style tick moden — tekan kad, tick hijau keluar. Barang lama yang "both" auto jadi Weight kalau variant kg, Each kalau bukan kg.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.1</b> <span class="muted">• 14 Dis 2026</span><br>Troli 2 step: Step 1 list barang je + butang Siap. Step 2 baru borang Nama / Phone / No Rumah / Blok / Nota. Hantar terus masuk Page Kedai, WhatsApp off dulu.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.1</b> <span class="muted">• 14 Dis 2026</span><br>Troli boleh Back: butang ← Back atas + bawah, klik luar troli untuk tutup, butang Back phone tutup troli dulu (tak terus keluar page). Popup barang pun sama.</div>
-<div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.1</b> <span class="muted">• 14 Dis 2026</span><br>Each = biji penuh (floor). RM5 telur -&gt; 12 biji RM4.80. Weight ikan kekal perpuluhan.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.5</b> <span class="muted">• 14 Dis 2026</span><br>2 page asing dalam 1 file: PAGE CUSTOMER + PAGE KEDAI. Function asing showPage / showKedaiTab.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.4</b> <span class="muted">• 14 Dis 2026</span><br>20 barang contoh: ikan, sayur, barang basah, barang kering. Variant telur 5 jenis.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.3</b> <span class="muted">• 14 Dis 2026</span><br>Popup Loyverse: variant grid, tab Berat / Harga (RM).</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.2</b> <span class="muted">• 14 Dis 2026</span><br>Setting kedai: nama, WhatsApp, caj delivery. Sync Supabase.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.1</b> <span class="muted">• 14 Dis 2026</span><br>Barang: variant harga, kategori taip baru, gambar auto-resize 800px.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.0</b> <span class="muted">• 14 Dis 2026</span><br>Gabung customer + kedai dalam 1 file untuk test.</div>
+<p class="muted" style="margin:4px 0 10px">Version sekarang: <b style="color:#0f7a3d;font-size:18px">v3.4</b> • 14 Dis 2026</p>
+<div style="font-size:14px;line-height:1.7"><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Betul link WhatsApp kedai: nombor 010... auto jadi 6010... (wa.me nak format antarabangsa, tanpa 0 depan, tanpa @). Tekan WhatsApp terus buka chat customer tu dengan mesej order siap — nama, barang, jumlah, status. Bukan lagi error "username @010... isn't on WhatsApp".</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Kat Troli, tekan barang terus boleh edit: Harga seunit (RM) + Kuantiti / Berat (kg). Butang − / + untuk kuantiti, jumlah baru kira live. Each auto jadi nombor bulat (12 biji, bukan 12.5). Tekan 🗑️ masih padam.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Contoh hidup: Telur Gred B 40 sen by Each (1 biji RM0.40 / 10 biji RM4.00 / 1 papan RM12.00) dan Ikan Kembung RM16.00 by Weight (1 kg RM16.00 / 500 g RM8.00). Tab Barang jadi List terus, +Tambah Item baru keluar form, tekan gambar = tukar gambar.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Cara Jual tinggal 2 je: Weight atau Each. Buang "Dua-dua boleh". Pilih cara baru style tick moden — tekan kad, tick hijau keluar. Barang lama yang "both" auto jadi Weight kalau variant kg, Each kalau bukan kg.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Troli 2 step: Step 1 list barang je + butang Siap. Step 2 baru borang Nama / Phone / No Rumah / Blok / Nota. Hantar terus masuk Page Kedai, WhatsApp off dulu.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Troli boleh Back: butang ← Back atas + bawah, klik luar troli untuk tutup, butang Back phone tutup troli dulu (tak terus keluar page). Popup barang pun sama.</div>
+<div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v3.4</b> <span class="muted">• 14 Dis 2026</span><br>Each = biji penuh (floor). RM5 telur -&gt; 12 biji RM4.80. Weight ikan kekal perpuluhan.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.5</b> <span class="muted">• 14 Dis 2026</span><br>2 page asing dalam 1 file: PAGE CUSTOMER + PAGE KEDAI. Function asing showPage / showKedaiTab.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.4</b> <span class="muted">• 14 Dis 2026</span><br>20 barang contoh: ikan, sayur, barang basah, barang kering. Variant telur 5 jenis.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.3</b> <span class="muted">• 14 Dis 2026</span><br>Popup Loyverse: variant grid, tab Berat / Harga (RM).</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.2</b> <span class="muted">• 14 Dis 2026</span><br>Setting kedai: nama, WhatsApp, caj delivery. Sync Supabase.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.1</b> <span class="muted">• 14 Dis 2026</span><br>Barang: variant harga, kategori taip baru, gambar auto-resize 800px.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.0</b> <span class="muted">• 14 Dis 2026</span><br>Gabung customer + kedai dalam 1 file untuk test.</div>
 </div>
 <p class="muted" style="margin-top:10px">Cara guna: setiap kali aku bagi file baru, version kat atas ni naik. Kalau phone kau tunjuk version lama, maksudnya phone kau masih simpan file lama — hard refresh / tutup tab buka baru.</p>
 </div></div>
 </div>
+<div class="cartEditSheet" id="cartEditSheet" onclick="if(event.target===this)closeCartEdit()"><div class="box">
+<h3 style="margin:0 0 4px" id="ceNama">Edit Barang</h3><div class="muted" id="ceSub" style="margin-bottom:12px"></div>
+<label>Harga seunit (RM)</label><input id="ceHarga" type="number" inputmode="decimal" min="0" step="0.01" oninput="ceRecalc()">
+<label id="ceQtyLabel" style="display:block;margin-top:10px">Kuantiti</label>
+<div class="cartEditRow"><button type="button" class="qtyBtn" onclick="ceStep(-1)">−</button><input id="ceQty" type="number" inputmode="decimal" min="0" step="0.001" oninput="ceRecalc()" style="flex:1;text-align:center;font-size:18px;font-weight:800"><button type="button" class="qtyBtn" onclick="ceStep(1)">+</button></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px;font-size:18px"><b>Jumlah baru</b><b id="ceTotal">RM 0.00</b></div>
+<button onclick="saveCartEdit()" style="width:100%;margin-top:12px;background:#0f7a3d;color:#fff;border:0;padding:16px;border-radius:14px;font-weight:800;font-size:18px">💾 Simpan Edit</button>
+<button onclick="closeCartEdit()" style="width:100%;margin-top:10px;background:#eee;border:0;padding:14px;border-radius:12px;font-weight:800">Batal</button>
+</div></div>
 <audio id="beepKedai" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
 
 <script>
-const APP_VERSION='v3.1'; const APP_CHANGELOG='Each floor + Weight ikan + 2 page gabung'; console.log('Ciknon Order', APP_VERSION);
+const APP_VERSION='v3.4'; const APP_CHANGELOG='Each floor + Weight ikan + 2 page gabung'; console.log('Ciknon Order', APP_VERSION);
 
 
 // ===== PAGE SWITCH: 2 PAGE ASING DALAM 1 FILE =====
@@ -222,6 +238,8 @@ async function loadKedaiOrders(){
   list.forEach(o=>seenKedai.add(o.no));
   kedaiOrders=list; renderKedaiOrders();
 }
+function waNum(ph){let d=String(ph||'').replace(/[^0-9]/g,'');if(d.startsWith('0'))d='60'+d.slice(1);return d;}
+function waText(o){let items=(o.items||[]).map(x=>'- '+(x.nama||'')+' '+(x.qty||'')+' '+(x.unit||'')+' = RM '+Number(x.harga*x.qty).toFixed(2)).join('%0A');return 'Hi '+(o.nama||'')+', order '+(o.no||'')+' dari Kedai '+(KEDAI_SETTING.nama||'Ciknon')+'%0A%0A'+items+'%0A%0AJumlah: RM '+Number(o.total).toFixed(2)+'%0AStatus: '+(o.status||'Baru');}
 function renderKedaiOrders(){
   let f=document.getElementById('fStatus').value; let list=kedaiOrders.filter(o=>f=='Semua'||o.status==f);
   let hari=new Date().toDateString(); let hariIni=kedaiOrders.filter(o=>{try{return new Date(o.masa).toDateString()==hari}catch(e){return true}});
@@ -229,7 +247,7 @@ function renderKedaiOrders(){
   document.getElementById('sHari').textContent=hariIni.length;
   document.getElementById('sJual').textContent='RM '+hariIni.reduce((a,b)=>a+Number(b.total||0),0).toFixed(2);
   document.getElementById('sSemua').textContent=kedaiOrders.length;
-  document.getElementById('orders').innerHTML=list.map(o=>`<div class="order ${o.status=='Siap'?'siap':o.status=='Selesai'?'selesai':''}"><div class="head"><div><b style="font-size:18px">${o.no}</b><div class="muted">${o.masa} • ${o.jenis||''}</div></div><span class="badge">${o.status=='Baru'?'🆕 BARU':o.status}</span></div><p><b style="font-size:17px">${o.nama}</b><br>${o.phone}<br>${o.alamat||'-'}<br><i>Nota: ${o.nota||'-'}</i></p>${(o.items||[]).map(i=>`<div class="item"><span>${i.nama} (${i.variant||''}) — ${i.qty} ${i.unit}</span><b>RM ${Number(i.total||i.harga*i.qty).toFixed(2)}</b></div>`).join('')}<div style="display:flex;justify-content:space-between;margin-top:10px"><b>Jumlah</b><b style="font-size:18px;color:#0f7a3d">RM ${Number(o.total).toFixed(2)}</b></div><div class="btnrow"><button class="statusbtn" onclick="setStatus('${o.no}','Sediakan')">👨‍🍳 Sediakan</button><button class="statusbtn" onclick="setStatus('${o.no}','Siap')">✅ Siap</button><button class="statusbtn" onclick="setStatus('${o.no}','Selesai')">🏁 Selesai</button></div><div class="btnrow"><a style="flex:1" href="https://wa.me/${(o.phone||'').replace(/[^0-9]/g,'')}" target="_blank"><button class="wa" style="width:100%">💬 WhatsApp</button></a><a style="flex:1" href="tel:${o.phone}"><button class="call" style="width:100%">📞 Call</button></a><button class="del" onclick="delOrder('${o.no}')">🗑️</button></div></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>';
+  document.getElementById('orders').innerHTML=list.map(o=>`<div class="order ${o.status=='Siap'?'siap':o.status=='Selesai'?'selesai':''}"><div class="head"><div><b style="font-size:18px">${o.no}</b><div class="muted">${o.masa} • ${o.jenis||''}</div></div><span class="badge">${o.status=='Baru'?'🆕 BARU':o.status}</span></div><p><b style="font-size:17px">${o.nama}</b><br>${o.phone}<br>${o.alamat||'-'}<br><i>Nota: ${o.nota||'-'}</i></p>${(o.items||[]).map(i=>`<div class="item"><span>${i.nama} (${i.variant||''}) — ${i.qty} ${i.unit}</span><b>RM ${Number(i.total||i.harga*i.qty).toFixed(2)}</b></div>`).join('')}<div style="display:flex;justify-content:space-between;margin-top:10px"><b>Jumlah</b><b style="font-size:18px;color:#0f7a3d">RM ${Number(o.total).toFixed(2)}</b></div><div class="btnrow"><button class="statusbtn" onclick="setStatus('${o.no}','Sediakan')">👨‍🍳 Sediakan</button><button class="statusbtn" onclick="setStatus('${o.no}','Siap')">✅ Siap</button><button class="statusbtn" onclick="setStatus('${o.no}','Selesai')">🏁 Selesai</button></div><div class="btnrow"><a style="flex:1" href="https://wa.me/${waNum(o.phone)}?text=${waText(o)}" target="_blank"><button class="wa" style="width:100%">💬 WhatsApp</button></a><a style="flex:1" href="tel:${o.phone}"><button class="call" style="width:100%">📞 Call</button></a><button class="del" onclick="delOrder('${o.no}')">🗑️</button></div></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>';
 }
 async function setStatus(no,s){
   // update local dulu supaya terus nampak
@@ -400,10 +418,34 @@ function openCart(){renderCartList();cartGoStep1();document.getElementById('shee
 window.addEventListener('popstate',function(){let c=document.getElementById('sheet');if(c&&c.classList.contains('open')){c.classList.remove('open');}let ps=document.getElementById('popSheet');if(ps&&ps.classList.contains('open')){ps.classList.remove('open');}});
 function closeCart(){document.getElementById('sheet').classList.remove('open');try{if(history.state&&history.state.sheet=='cart')history.back();}catch(e){}}
 function renderCartList(){let jenis=document.getElementById('jenis').value;let del=jenis=='Delivery'?5:0;let sub=cart.reduce((a,b)=>a+b.harga*b.qty,0);
-document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<div class="row"><div style="flex:1"><b>${c.nama}</b><div class="muted">${money(c.harga)} / ${c.unit} × ${c.qty} ${c.unit}</div></div><b>${money(c.harga*c.qty)}</b><button onclick="delItem(${i})">🗑️</button></div>`).join('')||'<p>Troli kosong</p>';
+document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<div class="row" onclick="editCartItem(${i})" style="cursor:pointer"><div style="flex:1"><b>${c.nama}</b><div class="muted">${money(c.harga)} / ${c.unit} × ${c.qty} ${c.unit}</div><div class="muted" style="font-size:12px">Tekan untuk edit kuantiti / harga</div></div><b>${money(c.harga*c.qty)}</b><button onclick="event.stopPropagation();delItem(${i})">🗑️</button></div>`).join('')||'<p>Troli kosong</p>';
 document.getElementById('grand').textContent=money(sub+del);let g1=document.getElementById('grand1');if(g1)g1.textContent=money(sub);}
 document.getElementById('jenis').addEventListener('change',renderCartList);
 function delItem(i){cart.splice(i,1);saveCart();renderCartList()}
+let ceIdx=-1;
+function editCartItem(i){ceIdx=i;let c=cart[i];if(!c)return;
+  document.getElementById('ceNama').textContent=c.nama;
+  document.getElementById('ceSub').textContent=(c.variant?c.variant+' • ':'')+money(c.harga)+' / '+c.unit;
+  document.getElementById('ceHarga').value=c.harga;
+  document.getElementById('ceQty').value=c.qty;
+  document.getElementById('ceQtyLabel').textContent=c.unit=='kg'?'Berat (kg)':'Kuantiti ('+c.unit+')';
+  document.getElementById('ceQty').step=c.unit=='kg'?'0.001':'1';
+  ceRecalc();
+  document.getElementById('cartEditSheet').classList.add('open');
+  setTimeout(()=>{document.getElementById('ceQty').focus();},200);
+}
+function closeCartEdit(){document.getElementById('cartEditSheet').classList.remove('open');ceIdx=-1;}
+function ceStep(d){let inp=document.getElementById('ceQty');let c=cart[ceIdx];let step=c&&c.unit=='kg'?0.1:1;inp.value=Math.max(0,(parseFloat(inp.value)||0)+d*step);ceRecalc();}
+function ceRecalc(){let h=parseFloat(document.getElementById('ceHarga').value)||0;let q=parseFloat(document.getElementById('ceQty').value)||0;let c=cart[ceIdx];if(c&&c.unit!='kg')q=Math.floor(q);document.getElementById('ceTotal').textContent=money(h*q);}
+function saveCartEdit(){let c=cart[ceIdx];if(!c)return;
+  let h=parseFloat(document.getElementById('ceHarga').value);let q=parseFloat(document.getElementById('ceQty').value);
+  if(!(h>=0))return alert('Isi Harga seunit dulu');
+  if(!(q>0))return alert('Isi Kuantiti dulu');
+  if(c.unit!='kg')q=Math.floor(q);
+  if(!(q>0))return alert('Kuantiti jadi 0 — untuk Each, kuantiti mesti sekurang-kurangnya 1');
+  c.harga=Number(h.toFixed(2));c.qty=c.unit=='kg'?Number(q.toFixed(3)):q;c.total=Number((c.harga*c.qty).toFixed(2));
+  saveCart();renderCartList();renderCartBar();closeCartEdit();
+}
 function showTab(t){document.getElementById('viewKedai').style.display=t=='kedai'?'block':'none';document.getElementById('viewSaya').style.display=t=='saya'?'block':'none';document.getElementById('tabKedai').classList.toggle('on',t=='kedai');document.getElementById('tabSaya').classList.toggle('on',t=='saya');if(t=='saya')renderMyOrders()}
 function renderMyOrders(){document.getElementById('myOrders').innerHTML=myOrders.slice().reverse().map(o=>`<div class="order"><span class="badge">${o.status}</span><h3>${o.no}</h3><div class="muted">${o.masa} • ${o.jenis}</div><p>${o.items.map(i=>i.nama+' — '+i.qty+' '+i.unit+' = '+money(i.harga*i.qty)).join('<br>')}</p><b>Jumlah: ${money(o.total)}</b><p class="muted">Nota: ${o.nota||'-'}</p></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>'}
 function semak(){let no=document.getElementById('cariNo').value.trim().toUpperCase();let ph=document.getElementById('cariPhone').value.trim();let o=myOrders.find(x=>x.no==no && x.phone==ph);document.getElementById('semakResult').innerHTML=o?`<div class="order"><b>${o.no} — ${o.status}</b><p>${o.items.map(i=>i.nama+' '+i.qty+' '+i.unit).join(', ')}</p><b>${money(o.total)}</b></div>`:'<p>Order tidak dijumpai. Check No Order + No Phone betul.</p>'}
@@ -431,13 +473,13 @@ try{fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"apikey":SUPABA
 cart=[];saveCart();closeCart();showTab('saya');renderMyOrders();
 alert('✅ Order '+no+' dihantar! Kedai dah terima. Check kat Order Saya.');
 }
-// v3.1: betulkan contoh lama yang tersimpan kat phone — kembung jadi RM16, telur jadi 40 sen
+// v3.4: betulkan contoh lama yang tersimpan kat phone — kembung jadi RM16, telur jadi 40 sen
 try{let fix=false;products.forEach(pp=>{if(pp.id=='kembung'){let v=pp.variants.find(x=>x.label=='1 kg');if(v&&v.harga!=16){v.harga=16;fix=true;}if(!pp.variants.find(x=>x.label=='500 g')){pp.variants.push({label:'500 g',harga:8,unit:'kg'});fix=true;}}if(pp.id=='telur'){let v=pp.variants.find(x=>x.label=='1 biji');if(v&&v.harga!=0.40){v.harga=0.40;fix=true;}pp.variants=pp.variants.filter(x=>['1 biji','10 biji','1 papan (30 biji)'].includes(x.label));if(pp.variants.find(x=>x.label=='10 biji'))pp.variants.find(x=>x.label=='10 biji').harga=4.00;if(pp.variants.find(x=>x.label=='1 papan (30 biji)'))pp.variants.find(x=>x.label=='1 papan (30 biji)').harga=12.00;pp.jual='each';}});if(fix)localStorage.setItem('ciknon_products',JSON.stringify(products));}catch(e){}
 render();renderCats();resetForm();applySetting();renderCartBar();renderMyOrders();
 (async()=>{try{
  const r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
  if(r.ok){const d=await r.json(); if(d&&d.length){products=d.map(x=>({id:x.id,nama:x.nama,kat:x.kat,img:x.img,variants:x.variants,jual:x.jual}));
-  // v3.1: betulkan contoh dari Supabase juga — kembung RM16, telur 40 sen
+  // v3.4: betulkan contoh dari Supabase juga — kembung RM16, telur 40 sen
   products.forEach(pp=>{if(pp.id=='kembung'){let v=pp.variants.find(x=>x.label=='1 kg');if(v)v.harga=16;if(!pp.variants.find(x=>x.label=='500 g'))pp.variants.push({label:'500 g',harga:8,unit:'kg'});}if(pp.id=='telur'){let v=pp.variants.find(x=>x.label=='1 biji');if(v)v.harga=0.40;pp.variants=pp.variants.filter(x=>['1 biji','10 biji','1 papan (30 biji)'].includes(x.label));pp.jual='each';}});
   localStorage.setItem('ciknon_products',JSON.stringify(products)); renderCats(); render();}}
  const r2=await fetch(SUPABASE_URL+"/rest/v1/kedai_setting?select=*&id=eq.1",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
