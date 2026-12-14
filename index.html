@@ -29,7 +29,6 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .cat{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer}.cat.on{background:#0f7a3d;color:#fff;border-color:#0f7a3d}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 120px}.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .card img{width:100%;height:130px;object-fit:cover;display:block}.card .b{padding:10px}.price{color:#0f7a3d;font-weight:800}.muted{color:#666;font-size:12px}
-.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px}
 .add{width:100%;margin-top:8px;background:#0f7a3d;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:700}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;background:#111;color:#fff;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
 .bar button{background:#25D366;border:0;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800}
@@ -38,47 +37,46 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.row img{width:56px;height:56px;object-fit:cover;border-radius:10px}
 .order{background:#fff;margin:12px;border-radius:14px;padding:14px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#fff3cd;font-size:12px}
 label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
-</style></head>
-<body>
+.mode{display:flex;gap:6px;margin-top:8px}.mode button{flex:1;padding:8px;border-radius:9px;border:1px solid #ddd;background:#fff;font-size:13px}.mode button.on{background:#0f7a3d;color:#fff;border-color:#0f7a3d}
+.calc{margin-top:6px;font-size:13px;color:#0f7a3d;font-weight:700}
+</style></head><body>
 <header><h1 id="namaKedaiTop">🐟 Ciknon</h1><p>Ikan Hari Ini • Sayur • Barang Basah — Order, kami sediakan</p>
 <input class="search" id="search" placeholder="Cari barang... cth: kembung, udang, bayam"></header>
 <div class="tabs"><button id="tabKedai" class="on" onclick="showTab('kedai')">🛒 Kedai</button><button id="tabSaya" onclick="showTab('saya')">📦 Order Saya</button></div>
-<div id="viewKedai"><div class="cats" id="cats"><button class="cat on" onclick="setKat('Semua')">Semua</button><button class="cat " onclick="setKat('Ikan Hari Ini')">Ikan Hari Ini</button><button class="cat " onclick="setKat('Sayur')">Sayur</button><button class="cat " onclick="setKat('Barang Basah')">Barang Basah</button><button class="cat " onclick="setKat('Barang Kering')">Barang Kering</button></div><div class="grid" id="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Ikan Kembung</b><div class="price">RM 12.00 / kg</div><div class="muted">Ikan Hari Ini</div>
-<select id="w-kembung"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('kembung')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Ikan Selar</b><div class="price">RM 10.00 / kg</div><div class="muted">Ikan Hari Ini</div>
-<select id="w-selar"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('selar')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Ikan Cencaru</b><div class="price">RM 9.00 / kg</div><div class="muted">Ikan Hari Ini</div>
-<select id="w-cencaru"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('cencaru')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Udang</b><div class="price">RM 28.00 / kg</div><div class="muted">Ikan Hari Ini</div>
-<select id="w-udang"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('udang')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Sotong</b><div class="price">RM 24.00 / kg</div><div class="muted">Ikan Hari Ini</div>
-<select id="w-sotong"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('sotong')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Ayam</b><div class="price">RM 9.50 / kg</div><div class="muted">Barang Basah</div>
-<select id="w-ayam"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('ayam')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Telur Gred B</b><div class="price">RM 13.50 / papan</div><div class="muted">Barang Basah</div>
-<div class="qty"><button onclick="chgQty('telur',-1)">−</button><span id="q-telur">1</span><button onclick="chgQty('telur',1)">+</button><span>papan</span></div>
-<button class="add" onclick="addToCart('telur')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Bayam</b><div class="price">RM 3.00 / ikat</div><div class="muted">Sayur</div>
-<div class="qty"><button onclick="chgQty('bayam',-1)">−</button><span id="q-bayam">1</span><button onclick="chgQty('bayam',1)">+</button><span>ikat</span></div>
-<button class="add" onclick="addToCart('bayam')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Brokoli</b><div class="price">RM 8.00 / kg</div><div class="muted">Sayur</div>
-<select id="w-brokoli"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('brokoli')">+ Masuk Troli</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Bunga Kobis</b><div class="price">RM 7.00 / kg</div><div class="muted">Sayur</div>
-<select id="w-kobis"><option value="0.5">0.5 kg</option><option value="1" selected="">1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>
-<button class="add" onclick="addToCart('kobis')">+ Masuk Troli</button></div></div></div></div>
+<div id="viewKedai"><div class="cats" id="cats"><button class="cat on" onclick="setKat('Semua')">Semua</button><button class="cat " onclick="setKat('Ikan Hari Ini')">Ikan Hari Ini</button><button class="cat " onclick="setKat('Barang Basah')">Barang Basah</button><button class="cat " onclick="setKat('Sayur')">Sayur</button></div><div class="grid" id="grid"><div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Ikan Kembung</b><div class="muted">Ikan Hari Ini</div>
+    <select id="v-kembung" onchange="render()"><option value="0">1 kg — RM 12.00</option></select>
+    <div class="mode"><button class="" onclick="onMode('kembung','rm',0)">💰 Beli ikut RM</button><button class="on" onclick="onMode('kembung','qty',0)">⚖️ Beli ikut kg</button></div>
+    <input id="in-kembung" type="number" step="0.1" min="0" placeholder="Berapa kg? cth: 1.5" style="margin-top:8px">
+    <div class="calc" id="calc-kembung">Masukkan kuantiti — kami kira RM untuk kau</div>
+    <button class="add" onclick="addToCart('kembung')">+ Masuk Troli</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Ikan Selar</b><div class="muted">Ikan Hari Ini</div>
+    <select id="v-selar" onchange="render()"><option value="0">1 kg — RM 10.00</option></select>
+    <div class="mode"><button class="" onclick="onMode('selar','rm',0)">💰 Beli ikut RM</button><button class="on" onclick="onMode('selar','qty',0)">⚖️ Beli ikut kg</button></div>
+    <input id="in-selar" type="number" step="0.1" min="0" placeholder="Berapa kg? cth: 1.5" style="margin-top:8px">
+    <div class="calc" id="calc-selar">Masukkan kuantiti — kami kira RM untuk kau</div>
+    <button class="add" onclick="addToCart('selar')">+ Masuk Troli</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Udang</b><div class="muted">Ikan Hari Ini</div>
+    <select id="v-udang" onchange="render()"><option value="0">1 kg — RM 28.00</option></select>
+    <div class="mode"><button class="" onclick="onMode('udang','rm',0)">💰 Beli ikut RM</button><button class="on" onclick="onMode('udang','qty',0)">⚖️ Beli ikut kg</button></div>
+    <input id="in-udang" type="number" step="0.1" min="0" placeholder="Berapa kg? cth: 1.5" style="margin-top:8px">
+    <div class="calc" id="calc-udang">Masukkan kuantiti — kami kira RM untuk kau</div>
+    <button class="add" onclick="addToCart('udang')">+ Masuk Troli</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Telur Gred B</b><div class="muted">Barang Basah</div>
+    <select id="v-telur" onchange="render()"><option value="0">1 biji — RM 0.45</option><option value="1">10 biji — RM 4.50</option><option value="2">1 papan (30 biji) — RM 13.50</option></select>
+    <div class="mode"><button class="" onclick="onMode('telur','rm',0)">💰 Beli ikut RM</button><button class="on" onclick="onMode('telur','qty',0)">⚖️ Beli ikut biji</button></div>
+    <input id="in-telur" type="number" step="0.1" min="0" placeholder="Berapa biji? cth: 1.5" style="margin-top:8px">
+    <div class="calc" id="calc-telur">Masukkan kuantiti — kami kira RM untuk kau</div>
+    <button class="add" onclick="addToCart('telur')">+ Masuk Troli</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Bayam</b><div class="muted">Sayur</div>
+    <select id="v-bayam" onchange="render()"><option value="0">1 ikat — RM 3.00</option></select>
+    <div class="mode"><button class="" onclick="onMode('bayam','rm',0)">💰 Beli ikut RM</button><button class="on" onclick="onMode('bayam','qty',0)">⚖️ Beli ikut ikat</button></div>
+    <input id="in-bayam" type="number" step="0.1" min="0" placeholder="Berapa ikat? cth: 1.5" style="margin-top:8px">
+    <div class="calc" id="calc-bayam">Masukkan kuantiti — kami kira RM untuk kau</div>
+    <button class="add" onclick="addToCart('bayam')">+ Masuk Troli</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&amp;q=80'"><div class="b"><b>Brokoli</b><div class="muted">Sayur</div>
+    <select id="v-brokoli" onchange="render()"><option value="0">1 kg — RM 8.00</option></select>
+    <div class="mode"><button class="" onclick="onMode('brokoli','rm',0)">💰 Beli ikut RM</button><button class="on" onclick="onMode('brokoli','qty',0)">⚖️ Beli ikut kg</button></div>
+    <input id="in-brokoli" type="number" step="0.1" min="0" placeholder="Berapa kg? cth: 1.5" style="margin-top:8px">
+    <div class="calc" id="calc-brokoli">Masukkan kuantiti — kami kira RM untuk kau</div>
+    <button class="add" onclick="addToCart('brokoli')">+ Masuk Troli</button></div></div></div></div>
 <div id="viewSaya" style="display:none"><h2>Order Saya</h2><p style="padding:0 14px" class="muted">Hanya order dari phone ni sahaja. Order orang lain tak nampak.</p>
 <div style="padding:0 14px"><label>Semak dengan No Order + No Phone</label><input id="cariNo" placeholder="ORD-..."><input id="cariPhone" placeholder="No Phone" style="margin-top:8px"><button class="add" onclick="semak()">Semak Order Saya</button><div id="semakResult"></div></div><div id="myOrders"></div></div>
-
 <div class="bar"><div><b id="cartInfo">Troli kosong</b><div id="cartTotal" class="muted" style="color:#ddd">RM 0.00</div></div><button onclick="openCart()">Lihat Troli →</button></div>
-
 <div class="sheet" id="sheet"><div class="panel"><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Troli</h2><button onclick="closeCart()">✕</button></div><div id="cartList"></div>
 <div><label>Jenis</label><select id="jenis"><option value="Pickup">Pickup - Percuma</option><option value="Delivery">Delivery - RM5</option></select>
 <label>Nama *</label><input id="nama" placeholder="Nama penuh">
@@ -88,76 +86,102 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <div style="display:flex;justify-content:space-between;margin-top:14px"><b>Jumlah</b><b id="grand">RM 0.00</b></div>
 <button class="add" style="padding:14px;font-size:16px" onclick="hantar()">✅ Hantar Order via WhatsApp</button>
 <p class="muted">Lepas tekan, WhatsApp akan terbuka dengan mesej order lengkap ke kedai. Order ni juga simpan dalam Order Saya kat phone ni.</p></div></div></div>
-
 <script>
-
-const DEFAULT_PRODUCTS=[
-{id:'kembung',nama:'Ikan Kembung',harga:12,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=80'},
-{id:'selar',nama:'Ikan Selar',harga:10,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=80'},
-{id:'cencaru',nama:'Ikan Cencaru',harga:9,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=800&q=80'},
-{id:'udang',nama:'Udang',harga:28,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=800&q=80'},
-{id:'sotong',nama:'Sotong',harga:24,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=800&q=80'},
-{id:'ayam',nama:'Ayam',harga:9.5,unit:'kg',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=800&q=80'},
-{id:'telur',nama:'Telur Gred B',harga:13.5,unit:'papan',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800&q=80'},
-{id:'bayam',nama:'Bayam',harga:3,unit:'ikat',kat:'Sayur',img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=800&q=80'},
-{id:'brokoli',nama:'Brokoli',harga:8,unit:'kg',kat:'Sayur',img:'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=800&q=80'},
-{id:'kobis',nama:'Bunga Kobis',harga:7,unit:'kg',kat:'Sayur',img:'https://images.unsplash.com/photo-1566842600175-97dca489844f?w=800&q=80'},
-];
-
+const SUPABASE_URL="https://jqafaqviyhxfuresftfa.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj";
+const USE_SUPABASE=true;
 let KEDAI_PHONE=localStorage.getItem('mzz_kedai_phone')||"60123456789";
+let DELIVERY_FEE=5;
 async function loadKedaiSetting(){
-  // cuba baca setting kedai dari Supabase (table kedai_setting, id=1) - kalau takde, pakai yang simpan kat phone / default
-  try{
-    if(!USE_SUPABASE) return;
-    const r = await fetch(SUPABASE_URL + "/rest/v1/kedai_setting?select=*&id=eq.1", {headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
-    if(!r.ok) return;
-    const d = await r.json();
-    if(d && d[0]){
-      if(d[0].phone) KEDAI_PHONE = String(d[0].phone).replace(/[^0-9]/g,'');
-      if(d[0].nama){ document.getElementById('namaKedaiTop').textContent = '🐟 ' + d[0].nama; document.title = d[0].nama + ' - Order Barang'; }
-    }
-  }catch(e){}
-} // <-- TUKAR no WhatsApp kedai kat sini, format 60 + no tanpa 0 / tanpa -
+  try{const r=await fetch(SUPABASE_URL+"/rest/v1/kedai_setting?select=*&id=eq.1",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
+  if(!r.ok)return;const d=await r.json();if(d&&d[0]){if(d[0].phone)KEDAI_PHONE=String(d[0].phone).replace(/[^0-9]/g,'');if(d[0].nama){document.getElementById('namaKedaiTop').textContent='🐟 '+d[0].nama;document.title=d[0].nama+' - Order Barang';}if(d[0].delivery!=null)DELIVERY_FEE=Number(d[0].delivery);}}catch(e){}
+}
+async function supaInsertOrder(order){
+  try{const r=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({no:order.no,nama:order.nama,phone:order.phone,alamat:order.alamat,nota:order.nota,jenis:order.jenis,items:order.items,total:order.total,status:order.status})});return r.ok;}catch(e){return false;}
+}
+// --- PRODUCTS: variant model ---
+const DEFAULT_PRODUCTS=[
+{id:'kembung',nama:'Ikan Kembung',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=80',variants:[{label:'1 kg',harga:12,unit:'kg'}]},
+{id:'selar',nama:'Ikan Selar',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=80',variants:[{label:'1 kg',harga:10,unit:'kg'}]},
+{id:'udang',nama:'Udang',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=800&q=80',variants:[{label:'1 kg',harga:28,unit:'kg'}]},
+{id:'telur',nama:'Telur Gred B',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800&q=80',variants:[{label:'1 biji',harga:0.45,unit:'biji'},{label:'10 biji',harga:4.50,unit:'biji'},{label:'1 papan (30 biji)',harga:13.50,unit:'papan'}]},
+{id:'bayam',nama:'Bayam',kat:'Sayur',img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=800&q=80',variants:[{label:'1 ikat',harga:3,unit:'ikat'}]},
+{id:'brokoli',nama:'Brokoli',kat:'Sayur',img:'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=800&q=80',variants:[{label:'1 kg',harga:8,unit:'kg'}]},
+];
 let cart=JSON.parse(localStorage.getItem('mzz_cart')||'[]');
 let myOrders=JSON.parse(localStorage.getItem('mzz_myorders')||'[]');
-let products=JSON.parse(localStorage.getItem('mzz_products')||'null')||DEFAULT_PRODUCTS;
-// kedai boleh update harga dari kedai.html - customer baca dari localStorage yang sama kalau buka di phone sama, kalau phone lain harga default dipakai
-let filterKat='Semua', q='';
+let products=[...DEFAULT_PRODUCTS];
+let filterKat='Semua',q='';
+let modeBy={}; // id -> 'rm' | 'qty'
 function money(n){return 'RM '+Number(n).toFixed(2)}
-function renderCats(){const kats=['Semua','Ikan Hari Ini','Sayur','Barang Basah','Barang Kering'];document.getElementById('cats').innerHTML=kats.map(k=>`<button class="cat ${k==filterKat?'on':''}" onclick="setKat('${k}')">${k}</button>`).join('')}
+async function loadProducts(){
+  try{const r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=nama",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
+  if(r.ok){const d=await r.json();if(d&&d.length){products=d.map(x=>({id:String(x.id),nama:x.nama,kat:x.kat,img:x.img||'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80',variants:x.variants||[{label:'1 unit',harga:Number(x.harga||0),unit:x.unit||'unit'}]}));}}}
+  catch(e){}
+  render();
+}
+function renderCats(){const kats=['Semua',...new Set(products.map(p=>p.kat))];document.getElementById('cats').innerHTML=kats.map(k=>`<button class="cat ${k==filterKat?'on':''}" onclick="setKat('${k}')">${k}</button>`).join('')}
 function setKat(k){filterKat=k;render()}
 document.getElementById('search').addEventListener('input',e=>{q=e.target.value.toLowerCase();render()});
-function render(){renderCats();let list=products.filter(p=>(filterKat=='Semua'||p.kat==filterKat)&&p.nama.toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=list.map(p=>`
-<div class="card"><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80'"><div class="b"><b>${p.nama}</b><div class="price">${money(p.harga)} / ${p.unit}</div><div class="muted">${p.kat}</div>
-${p.unit=='kg'?`<select id="w-${p.id}"><option value="0.5">0.5 kg</option><option value="1" selected>1 kg</option><option value="1.5">1.5 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select>`:`<div class="qty"><button onclick="chgQty('${p.id}',-1)">−</button><span id="q-${p.id}">1</span><button onclick="chgQty('${p.id}',1)">+</button><span>${p.unit}</span></div>`}
-<button class="add" onclick="addToCart('${p.id}')">+ Masuk Troli</button></div></div>`).join('')||'<p style="padding:20px">Tiada barang.</p>';renderCartBar()}
-function chgQty(id,d){let el=document.getElementById('q-'+id);let v=parseInt(el.textContent)+d;if(v<1)v=1;el.textContent=v}
-function addToCart(id){let p=products.find(x=>x.id==id);let qty=1;if(p.unit=='kg'){qty=parseFloat(document.getElementById('w-'+id).value)}else{qty=parseInt(document.getElementById('q-'+id).textContent)};
-let ex=cart.find(x=>x.id==id);if(ex)ex.qty+=qty;else cart.push({id:p.id,nama:p.nama,harga:p.harga,unit:p.unit,qty});saveCart();alert(p.nama+' masuk troli');}
+function variantOf(p,idx){return p.variants[idx||0]||p.variants[0]}
+function calcFor(p,vi){
+  let v=variantOf(p,vi);let mode=modeBy[p.id]||'qty';let inp=document.getElementById('in-'+p.id);let val=parseFloat(inp?inp.value:0)||0;
+  if(mode=='rm'){let qty=v.harga>0?val/v.harga:0;return{qty,total:val,unit:v.unit};}
+  else{return{qty:val,total:val*v.harga,unit:v.unit};}
+}
+function onMode(id,m,vi){modeBy[id]=m;render();}
+function render(){
+  renderCats();
+  let list=products.filter(p=>(filterKat=='Semua'||p.kat==filterKat)&&p.nama.toLowerCase().includes(q));
+  document.getElementById('grid').innerHTML=list.map(p=>{
+    let vi=0;let v=variantOf(p,0);let mode=modeBy[p.id]||'qty';
+    let opts=p.variants.map((vv,i)=>`<option value="${i}">${vv.label} — ${money(vv.harga)}</option>`).join('');
+    return `<div class="card"><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80'"><div class="b"><b>${p.nama}</b><div class="muted">${p.kat}</div>
+    <select id="v-${p.id}" onchange="render()">${opts}</select>
+    <div class="mode"><button class="${mode=='rm'?'on':''}" onclick="onMode('${p.id}','rm',0)">💰 Beli ikut RM</button><button class="${mode=='qty'?'on':''}" onclick="onMode('${p.id}','qty',0)">⚖️ Beli ikut ${v.unit}</button></div>
+    ${mode=='rm'?`<input id="in-${p.id}" type="number" step="0.01" min="0" placeholder="Saya nak beli RM berapa? cth: 10" style="margin-top:8px">`:`<input id="in-${p.id}" type="number" step="0.1" min="0" placeholder="Berapa ${v.unit}? cth: 1.5" style="margin-top:8px">`}
+    <div class="calc" id="calc-${p.id}">${mode=='rm'?'Masukkan RM — kami kira kg/biji untuk kau':'Masukkan kuantiti — kami kira RM untuk kau'}</div>
+    <button class="add" onclick="addToCart('${p.id}')">+ Masuk Troli</button></div></div>`;
+  }).join('')||'<p style="padding:20px">Tiada barang.</p>';
+  // live calc listeners
+  list.forEach(p=>{let el=document.getElementById('in-'+p.id);if(el)el.addEventListener('input',()=>{
+    let vi=parseInt(document.getElementById('v-'+p.id).value||0);let c=calcFor(p,vi);let mode=modeBy[p.id]||'qty';
+    document.getElementById('calc-'+p.id).textContent = mode=='rm' ? `= ${c.qty.toFixed(2)} ${c.unit} • ${money(c.total)}` : `= ${money(c.total)} untuk ${c.qty} ${c.unit}`;
+  });});
+  renderCartBar();
+}
+function addToCart(id){
+  let p=products.find(x=>x.id==id);let vi=parseInt(document.getElementById('v-'+id).value||0);let v=variantOf(p,vi);
+  let c=calcFor(p,vi);
+  if(!c.qty||c.qty<=0)return alert('Isi dulu berapa nak beli — RM atau kuantiti');
+  // kalau mode RM, qty dikira dari RM, simpan nota RM
+  let ex=cart.find(x=>x.id==id&&x.variant==v.label);
+  let item={id:p.id,nama:p.nama,variant:v.label,harga:v.harga,unit:v.unit,qty:Number(c.qty.toFixed(3)),total:Number(c.total.toFixed(2))};
+  if(ex){ex.qty=Number((ex.qty+item.qty).toFixed(3));ex.total=Number((ex.total+item.total).toFixed(2));}
+  else cart.push(item);
+  localStorage.setItem('mzz_cart',JSON.stringify(cart));renderCartBar();alert(p.nama+' ('+v.label+') masuk troli');
+}
 function saveCart(){localStorage.setItem('mzz_cart',JSON.stringify(cart));renderCartBar()}
-function renderCartBar(){let n=cart.reduce((a,b)=>a+b.qty,0);let t=cart.reduce((a,b)=>a+b.harga*b.qty,0);document.getElementById('cartInfo').textContent=n? n+' item dalam troli':'Troli kosong';document.getElementById('cartTotal').textContent=money(t)}
+function renderCartBar(){let n=cart.length;let t=cart.reduce((a,b)=>a+b.total,0);document.getElementById('cartInfo').textContent=n?n+' jenis barang dalam troli':'Troli kosong';document.getElementById('cartTotal').textContent=money(t)}
 function openCart(){renderCartList();document.getElementById('sheet').classList.add('open')}
 function closeCart(){document.getElementById('sheet').classList.remove('open')}
-function renderCartList(){let jenis=document.getElementById('jenis').value;let del=jenis=='Delivery'?5:0;let sub=cart.reduce((a,b)=>a+b.harga*b.qty,0);
-document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<div class="row"><div style="flex:1"><b>${c.nama}</b><div class="muted">${money(c.harga)} / ${c.unit} × ${c.qty} ${c.unit}</div></div><b>${money(c.harga*c.qty)}</b><button onclick="delItem(${i})">🗑️</button></div>`).join('')||'<p>Troli kosong</p>';
+function renderCartList(){let jenis=document.getElementById('jenis').value;let del=jenis=='Delivery'?DELIVERY_FEE:0;let sub=cart.reduce((a,b)=>a+b.total,0);
+document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<div class="row"><div style="flex:1"><b>${c.nama}</b><div class="muted">${c.variant} • ${c.qty} ${c.unit} x ${money(c.harga)}</div></div><b>${money(c.total)}</b><button onclick="delItem(${i})">🗑️</button></div>`).join('')||'<p>Troli kosong</p>';
 document.getElementById('grand').textContent=money(sub+del)}
 document.getElementById('jenis').addEventListener('change',renderCartList);
 function delItem(i){cart.splice(i,1);saveCart();renderCartList()}
 function showTab(t){document.getElementById('viewKedai').style.display=t=='kedai'?'block':'none';document.getElementById('viewSaya').style.display=t=='saya'?'block':'none';document.getElementById('tabKedai').classList.toggle('on',t=='kedai');document.getElementById('tabSaya').classList.toggle('on',t=='saya');if(t=='saya')renderMyOrders()}
-function renderMyOrders(){document.getElementById('myOrders').innerHTML=myOrders.slice().reverse().map(o=>`<div class="order"><span class="badge">${o.status}</span><h3>${o.no}</h3><div class="muted">${o.masa} • ${o.jenis}</div><p>${o.items.map(i=>i.nama+' — '+i.qty+' '+i.unit+' = '+money(i.harga*i.qty)).join('<br>')}</p><b>Jumlah: ${money(o.total)}</b><p class="muted">Nota: ${o.nota||'-'}</p></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>'}
-function semak(){let no=document.getElementById('cariNo').value.trim().toUpperCase();let ph=document.getElementById('cariPhone').value.trim();let o=myOrders.find(x=>x.no==no && x.phone==ph);document.getElementById('semakResult').innerHTML=o?`<div class="order"><b>${o.no} — ${o.status}</b><p>${o.items.map(i=>i.nama+' '+i.qty+' '+i.unit).join(', ')}</p><b>${money(o.total)}</b></div>`:'<p>Order tidak dijumpai. Check No Order + No Phone betul.</p>'}
+function renderMyOrders(){document.getElementById('myOrders').innerHTML=myOrders.slice().reverse().map(o=>`<div class="order"><span class="badge">${o.status}</span><h3>${o.no}</h3><div class="muted">${o.masa} • ${o.jenis}</div><p>${o.items.map(i=>i.nama+' ('+i.variant+') — '+i.qty+' '+i.unit+' = '+money(i.total)).join('<br>')}</p><b>Jumlah: ${money(o.total)}</b><p class="muted">Nota: ${o.nota||'-'}</p></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>'}
+function semak(){let no=document.getElementById('cariNo').value.trim().toUpperCase();let ph=document.getElementById('cariPhone').value.trim();let o=myOrders.find(x=>x.no==no&&x.phone==ph);document.getElementById('semakResult').innerHTML=o?`<div class="order"><b>${o.no} — ${o.status}</b><p>${o.items.map(i=>i.nama+' '+i.qty+' '+i.unit).join(', ')}</p><b>${money(o.total)}</b></div>`:'<p>Order tidak dijumpai. Check No Order + No Phone betul.</p>'}
 function hantar(){if(!cart.length)return alert('Troli kosong');let nama=document.getElementById('nama').value.trim();let phone=document.getElementById('phone').value.trim();let alamat=document.getElementById('alamat').value.trim();let nota=document.getElementById('nota').value.trim();let jenis=document.getElementById('jenis').value;
 if(!nama||!phone)return alert('Isi Nama & No Phone dulu');if(jenis=='Delivery'&&!alamat)return alert('Isi Alamat untuk Delivery');
-let sub=cart.reduce((a,b)=>a+b.harga*b.qty,0);let del=jenis=='Delivery'?5:0;let total=sub+del;let no='ORD-'+String(Date.now()).slice(-5);
+let sub=cart.reduce((a,b)=>a+b.total,0);let del=jenis=='Delivery'?DELIVERY_FEE:0;let total=sub+del;let no='ORD-'+String(Date.now()).slice(-5);
 let order={no,masa:new Date().toLocaleString('ms-MY'),nama,phone,alamat,nota,jenis,items:cart,status:'Baru',total};
 myOrders.push(order);localStorage.setItem('mzz_myorders',JSON.stringify(myOrders));
-// juga simpan ke senarai kedai (untuk phone yang sama / kalau kedai buka di phone sama)
 let all=JSON.parse(localStorage.getItem('mzz_allorders')||'[]');all.push(order);localStorage.setItem('mzz_allorders',JSON.stringify(all));
-let msg=`ORDER BARU ${no}%0A Nama: ${nama}%0A Phone: ${phone}%0A ${jenis}%0A Alamat: ${alamat||'-'}%0A Nota: ${nota||'-'}%0A%0A`+cart.map(c=>`• ${c.nama} - ${c.qty} ${c.unit} x ${money(c.harga)} = ${money(c.harga*c.qty)}`).join('%0A')+`%0A%0A Jumlah: ${money(total)} (Delivery: ${money(del)})`;
+supaInsertOrder(order).then(ok=>{if(ok)console.log('Order masuk Supabase');});
+let msg=`ORDER BARU ${no}%0A Nama: ${nama}%0A Phone: ${phone}%0A ${jenis}%0A Alamat: ${alamat||'-'}%0A Nota: ${nota||'-'}%0A%0A`+cart.map(c=>`• ${c.nama} (${c.variant}) - ${c.qty} ${c.unit} = ${money(c.total)}`).join('%0A')+`%0A%0A Jumlah: ${money(total)} (Delivery: ${money(del)})`;
 cart=[];saveCart();closeCart();showTab('saya');
 window.open('https://wa.me/'+KEDAI_PHONE+'?text='+msg,'_blank');alert('Order '+no+' dihantar! Check WhatsApp.');}
-loadKedaiSetting();
-render();
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-</body></html>
+loadKedaiSetting();loadProducts();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
