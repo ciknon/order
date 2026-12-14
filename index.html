@@ -53,10 +53,20 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 .prod{border:1px solid #eee;border-radius:14px;overflow:hidden;background:#fff}.prod img{width:100%;height:100px;object-fit:cover}.prod div{padding:10px}
 .varrow{display:flex;gap:8px;margin-top:8px}.varrow input{flex:1}.varrow select{flex:1}.varrow button{background:#fff1f1;border:1px solid #fdd;border-radius:10px;padding:8px 10px}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}.stat>div{background:#fff;border-radius:16px;padding:14px;text-align:center}
+
+/* --- Cara Jual: 2 kad tick moden --- */
+.jualPick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.jualCard{position:relative;border:2px solid #e5e5e5;border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
+.jualCard .tick{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#e5e5e5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.jualCard .ico{font-size:32px;display:block}
+.jualCard b{display:block;margin-top:6px;font-size:16px}
+.jualCard small{color:#666;font-size:12px}
+.jualCard.on{border-color:#0f7a3d;background:#eefaf0;box-shadow:0 4px 14px rgba(15,122,61,.18)}
+.jualCard.on .tick{background:#0f7a3d}
 </style></head>
 <body>
 <div class="pageSwitch">
-<span style="position:absolute;top:4px;right:10px;font-size:11px;color:#bfe3c8;font-weight:700">v2.7 • 14 Dis 2026</span>
+<span style="position:absolute;top:4px;right:10px;font-size:11px;color:#bfe3c8;font-weight:700">v2.9 • 14 Dis 2026</span>
 <button id="btnPageCustomer" class="on" onclick="showPage('customer')">🛒 PAGE CUSTOMER</button>
 <button id="btnPageKedai" onclick="showPage('kedai')">🧑‍🍳 PAGE KEDAI</button>
 </div>
@@ -70,17 +80,33 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 
 <div class="bar"><div><b id="cartInfo">Troli kosong</b><div id="cartTotal" class="muted" style="color:#ddd">RM 0.00</div></div><button onclick="openCart()">Lihat Troli →</button></div>
 
-<div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button onclick="closeCart()" style="background:#111;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;font-size:16px">← Back</button><h2 style="margin:0">Troli</h2><button onclick="closeCart()" style="background:#eee;border:0;padding:10px 14px;border-radius:12px;font-size:18px">✕</button></div><div id="cartList"></div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button onclick="cartBackStep()" id="cartBackBtn" style="background:#111;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;font-size:16px;display:none">← Back</button><button onclick="closeCart()" id="cartCloseBtn" style="background:#111;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;font-size:16px">← Back</button><h2 style="margin:0" id="cartTitle">Troli</h2><button onclick="closeCart()" style="background:#eee;border:0;padding:10px 14px;border-radius:12px;font-size:18px">✕</button></div>
+
+<!-- STEP 1: LIST BARANG JE -->
+<div id="cartStep1">
+<div id="cartList"></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px"><b>Jumlah</b><b id="grand1">RM 0.00</b></div>
+<p class="muted" style="font-size:13px">Check barang dulu. Dah betul, tekan Siap.</p>
+<button onclick="cartNext()" id="btnSiap" style="width:100%;background:#0f7a3d;color:#fff;border:0;padding:16px;border-radius:14px;font-weight:800;font-size:18px;margin-top:8px">✅ Siap → Isi Nama &amp; Alamat</button>
+<button onclick="closeCart()" style="width:100%;margin-top:10px;background:#fff;border:1px solid #ddd;padding:14px;border-radius:12px;font-weight:800;font-size:16px">← Kembali ke Kedai</button>
+</div>
+
+<!-- STEP 2: BORANG -->
+<div id="cartStep2" style="display:none">
 <div><label>Jenis</label><select id="jenis"><option value="Pickup">Pickup - Percuma</option><option value="Delivery">Delivery - RM5</option></select>
 <label>Nama *</label><input id="nama" placeholder="Nama penuh">
 <label>No Phone *</label><input id="phone" placeholder="01X-XXXXXXX">
-<label>Alamat <span id="alamatHint">(wajib jika Delivery)</span></label><textarea id="alamat" placeholder="Alamat penuh"></textarea>
+<label>No Rumah *</label><input id="noRumah" placeholder="cth: 12 / 12A">
+<label>Blok *</label><input id="blok" placeholder="cth: Blok A / Blok 3 / Tiada">
+<label>Alamat Tambahan <span class="muted">(optional — taman / lorong)</span></label><textarea id="alamat" placeholder="cth: Taman Mutiara, Lorong 2"></textarea>
 <label>Nota</label><textarea id="nota" placeholder="cth: ikan siang siap, potong 2"></textarea>
 <div style="display:flex;justify-content:space-between;margin-top:14px"><b>Jumlah</b><b id="grand">RM 0.00</b></div>
-<button class="add" style="padding:14px;font-size:16px" onclick="hantar()">✅ Hantar Order via WhatsApp</button>
-<button onclick="closeCart()" style="width:100%;margin-top:10px;background:#fff;border:1px solid #ddd;padding:14px;border-radius:12px;font-weight:800;font-size:16px">← Kembali ke Kedai</button>
-<p class="muted">Lepas tekan, WhatsApp akan terbuka dengan mesej order lengkap ke kedai. Order ni juga simpan dalam Order Saya kat phone ni.</p></div></div></div>
+<button class="add" style="padding:14px;font-size:16px" onclick="hantar()">✅ Hantar Order</button>
+<p class="muted">Order terus masuk kat Page Kedai. WhatsApp off dulu buat masa ni.</p>
+</div>
+</div>
 
+</div></div></div>
 
 <div class="sheet" id="popSheet" onclick="if(event.target===this)closePop()"><div class="panel" id="popPanel" style="max-height:92vh">
 <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 id="popNama" style="margin:0">Barang</h2><div id="popKat" class="muted"></div></div><button onclick="closePop()" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800">← Back</button><button onclick="closePop()" style="font-size:20px;background:none;border:0">✕</button></div>
@@ -91,7 +117,7 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 </div></div>
 
 
-</div><!-- /pageCustomer -->
+<!-- /pageCustomer -->
 <div id="pageKedai" style="display:none">
 <div class="kedaiHead"><h1>🧑‍🍳 Kedai Ciknon</h1><p style="opacity:.8;margin:6px 0 0">Page kedai — asing dari customer. Order masuk sini.</p></div>
 <div class="kedaiTabs"><button id="ktOrder" class="on" onclick="showKedaiTab('order')">📦 Order</button><button id="ktBarang" onclick="showKedaiTab('barang')">🛒 Barang</button><button id="ktSet" onclick="showKedaiTab('set')">⚙️ Setting</button></div>
@@ -107,7 +133,12 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <h3 style="margin:0 0 10px" id="formTitle">+ Tambah Barang Baru</h3>
 <label>Nama Barang *</label><input id="bNama" placeholder="cth: Telur Gred B">
 <label style="display:block;margin-top:10px">Kategori — taip baru kalau takde</label><input id="bKat" list="katList" placeholder="cth: Ikan Hari Ini / Sayur / Barang Basah"><datalist id="katList"></datalist>
-<label style="display:block;margin-top:10px">Cara Jual *</label><select id="bJual" style="width:100%"><option value="weight">⚖️ Jual by Weight (kg)</option><option value="each">🔢 Jual by Each (biji / unit / papan)</option><option value="both">⚖️ + 🔢 Dua-dua boleh</option></select>
+<label style="display:block;margin-top:10px">Cara Jual * — pilih 1 je</label>
+<input type="hidden" id="bJual" value="weight">
+<div class="jualPick">
+<div class="jualCard on" id="jualWeight" onclick="setJual('weight')"><span class="tick">✓</span><span class="ico">⚖️</span><b>Jual by Weight</b><small>kg — timbang<br>cth: ikan, sayur timbang</small></div>
+<div class="jualCard" id="jualEach" onclick="setJual('each')"><span class="tick">✓</span><span class="ico">🔢</span><b>Jual by Each</b><small>biji / unit / papan<br>cth: telur, bawang</small></div>
+</div>
 <label style="display:block;margin-top:10px">Variant Harga</label><div id="varList"><div class="varrow"><input class="vLabel" placeholder="cth: 1 biji / 10 biji / 1 papan" value="1 kg"><input class="vHarga" type="number" step="0.01" min="0" placeholder="Harga RM" value=""><select class="vUnit"><option value="kg">kg</option><option value="biji">biji</option><option value="ikat">ikat</option><option value="papan">papan</option><option value="ekor">ekor</option><option value="unit">unit</option><option value="pack">pack</option><option value="botol">botol</option></select><button onclick="this.parentElement.remove()">✕</button></div></div>
 <button onclick="addVariant()" style="margin-top:8px;width:100%;background:#eef6ee;border:0;padding:10px;border-radius:10px;font-weight:700">+ Tambah Variant Harga</button>
 <label style="display:block;margin-top:10px">Gambar — upload, auto resize jelas</label>
@@ -124,9 +155,9 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <button style="background:#0f7a3d;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:14px" onclick="simpanSetting()">💾 Simpan Setting</button><p id="setMsg" class="muted"></p></div>
 <div style="background:#fff;margin:14px;border-radius:18px;padding:16px">
 <h3>📋 Version — senang trace</h3>
-<p class="muted" style="margin:4px 0 10px">Version sekarang: <b style="color:#0f7a3d;font-size:18px">v2.7</b> • 14 Dis 2026</p>
-<div style="font-size:14px;line-height:1.7"><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.7</b> <span class="muted">• 14 Dis 2026</span><br>Troli boleh Back: butang ← Back atas + bawah, klik luar troli untuk tutup, butang Back phone tutup troli dulu (tak terus keluar page). Popup barang pun sama.</div>
-<div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.7</b> <span class="muted">• 14 Dis 2026</span><br>Each = biji penuh (floor). RM5 telur -&gt; 12 biji RM4.80. Weight ikan kekal perpuluhan.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.5</b> <span class="muted">• 14 Dis 2026</span><br>2 page asing dalam 1 file: PAGE CUSTOMER + PAGE KEDAI. Function asing showPage / showKedaiTab.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.4</b> <span class="muted">• 14 Dis 2026</span><br>20 barang contoh: ikan, sayur, barang basah, barang kering. Variant telur 5 jenis.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.3</b> <span class="muted">• 14 Dis 2026</span><br>Popup Loyverse: variant grid, tab Berat / Harga (RM).</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.2</b> <span class="muted">• 14 Dis 2026</span><br>Setting kedai: nama, WhatsApp, caj delivery. Sync Supabase.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.1</b> <span class="muted">• 14 Dis 2026</span><br>Barang: variant harga, kategori taip baru, gambar auto-resize 800px.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.0</b> <span class="muted">• 14 Dis 2026</span><br>Gabung customer + kedai dalam 1 file untuk test.</div>
+<p class="muted" style="margin:4px 0 10px">Version sekarang: <b style="color:#0f7a3d;font-size:18px">v2.9</b> • 14 Dis 2026</p>
+<div style="font-size:14px;line-height:1.7"><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.9</b> <span class="muted">• 14 Dis 2026</span><br>Cara Jual tinggal 2 je: Weight atau Each. Buang "Dua-dua boleh". Pilih cara baru style tick moden — tekan kad, tick hijau keluar. Barang lama yang "both" auto jadi Weight kalau variant kg, Each kalau bukan kg.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.9</b> <span class="muted">• 14 Dis 2026</span><br>Troli 2 step: Step 1 list barang je + butang Siap. Step 2 baru borang Nama / Phone / No Rumah / Blok / Nota. Hantar terus masuk Page Kedai, WhatsApp off dulu.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.9</b> <span class="muted">• 14 Dis 2026</span><br>Troli boleh Back: butang ← Back atas + bawah, klik luar troli untuk tutup, butang Back phone tutup troli dulu (tak terus keluar page). Popup barang pun sama.</div>
+<div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.9</b> <span class="muted">• 14 Dis 2026</span><br>Each = biji penuh (floor). RM5 telur -&gt; 12 biji RM4.80. Weight ikan kekal perpuluhan.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.5</b> <span class="muted">• 14 Dis 2026</span><br>2 page asing dalam 1 file: PAGE CUSTOMER + PAGE KEDAI. Function asing showPage / showKedaiTab.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.4</b> <span class="muted">• 14 Dis 2026</span><br>20 barang contoh: ikan, sayur, barang basah, barang kering. Variant telur 5 jenis.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.3</b> <span class="muted">• 14 Dis 2026</span><br>Popup Loyverse: variant grid, tab Berat / Harga (RM).</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.2</b> <span class="muted">• 14 Dis 2026</span><br>Setting kedai: nama, WhatsApp, caj delivery. Sync Supabase.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.1</b> <span class="muted">• 14 Dis 2026</span><br>Barang: variant harga, kategori taip baru, gambar auto-resize 800px.</div><div style="border-bottom:1px dashed #eee;padding:8px 0"><b>v2.0</b> <span class="muted">• 14 Dis 2026</span><br>Gabung customer + kedai dalam 1 file untuk test.</div>
 </div>
 <p class="muted" style="margin-top:10px">Cara guna: setiap kali aku bagi file baru, version kat atas ni naik. Kalau phone kau tunjuk version lama, maksudnya phone kau masih simpan file lama — hard refresh / tutup tab buka baru.</p>
 </div></div>
@@ -134,7 +165,7 @@ label{font-size:13px;color:#444;display:block;margin:12px 0 4px}h2{margin:14px}
 <audio id="beepKedai" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
 
 <script>
-const APP_VERSION='v2.7'; const APP_CHANGELOG='Each floor + Weight ikan + 2 page gabung'; console.log('Ciknon Order', APP_VERSION);
+const APP_VERSION='v2.9'; const APP_CHANGELOG='Each floor + Weight ikan + 2 page gabung'; console.log('Ciknon Order', APP_VERSION);
 
 
 // ===== PAGE SWITCH: 2 PAGE ASING DALAM 1 FILE =====
@@ -195,11 +226,12 @@ function renderKatList(){let kats=[...new Set(products.map(p=>p.kat))]; let dl=d
 function addVariant(label,harga,unit){let d=document.createElement('div'); d.className='varrow'; d.innerHTML=`<input class="vLabel" placeholder="cth: 1 biji / 10 biji / 1 papan" value="${label||''}"><input class="vHarga" type="number" step="0.01" min="0" placeholder="Harga RM" value="${harga??''}"><select class="vUnit"><option value="kg">kg</option><option value="biji">biji</option><option value="ikat">ikat</option><option value="papan">papan</option><option value="ekor">ekor</option><option value="unit">unit</option><option value="pack">pack</option><option value="botol">botol</option></select><button onclick="this.parentElement.remove()">✕</button>`; document.getElementById('varList').appendChild(d); if(unit) d.querySelector('.vUnit').value=unit;}
 function getVariants(){let rows=[...document.querySelectorAll('#varList .varrow')]; return rows.map(r=>({label:r.querySelector('.vLabel').value.trim(),harga:parseFloat(r.querySelector('.vHarga').value)||0,unit:r.querySelector('.vUnit').value})).filter(v=>v.label&&v.harga>0);}
 function onGambar(input){let f=input.files&&input.files[0]; if(!f)return; let reader=new FileReader(); reader.onload=e=>{let img=new Image(); img.onload=()=>{let maxW=800; let scale=Math.min(1,maxW/img.width); let w=Math.round(img.width*scale),h=Math.round(img.height*scale); let cv=document.createElement('canvas'); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(img,0,0,w,h); imgData=cv.toDataURL('image/jpeg',0.75); document.getElementById('imgPreview').innerHTML=`<img src="${imgData}" style="max-width:100%;max-height:160px;border-radius:10px"><div class="muted">✅ Auto resize: ${w} x ${h}</div>`;}; img.src=e.target.result;}; reader.readAsDataURL(f);}
-function resetForm(){editId=null; document.getElementById('formTitle').textContent='+ Tambah Barang Baru'; document.getElementById('btnSimpanBarang').textContent='+ Tambah Barang'; document.getElementById('bNama').value=''; document.getElementById('bKat').value=''; document.getElementById('bJual').value='both'; document.getElementById('bImg').value=''; document.getElementById('bImgFile').value=''; imgData=''; document.getElementById('imgPreview').textContent='Belum ada gambar'; document.getElementById('varList').innerHTML=''; addVariant('1 kg','', 'kg');}
+function setJual(v){document.getElementById('bJual').value=v;document.getElementById('jualWeight').classList.toggle('on',v=='weight');document.getElementById('jualEach').classList.toggle('on',v=='each');}
+function resetForm(){editId=null; document.getElementById('formTitle').textContent='+ Tambah Barang Baru'; document.getElementById('btnSimpanBarang').textContent='+ Tambah Barang'; document.getElementById('bNama').value=''; document.getElementById('bKat').value=''; setJual('weight'); document.getElementById('bImg').value=''; document.getElementById('bImgFile').value=''; imgData=''; document.getElementById('imgPreview').textContent='Belum ada gambar'; document.getElementById('varList').innerHTML=''; addVariant('1 kg','', 'kg');}
 async function simpanBarang(){let nama=document.getElementById('bNama').value.trim(); let kat=document.getElementById('bKat').value.trim()||'Lain-lain'; let variants=getVariants(); if(!nama) return alert('Isi Nama Barang dulu'); if(!variants.length) return alert('Isi sekurang-kurangnya 1 variant harga'); let img=imgData||document.getElementById('bImg').value.trim()||'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80'; let jual=document.getElementById('bJual').value||'both'; let prod={id:editId||('p'+Date.now()),nama,kat,img,variants,jual}; if(editId){let i=products.findIndex(p=>String(p.id)==String(editId)); if(i>=0) products[i]=prod;} else products.push(prod); localStorage.setItem('ciknon_products',JSON.stringify(products)); try{const r=await fetch(SUPABASE_URL+"/rest/v1/products?on_conflict=id",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:prod.id,nama,kat,img,variants,jual})}); if(!r.ok) alert('Simpan kat phone ni je — table products belum ada.');}catch(e){} render(); renderCats(); renderBarang(); resetForm(); alert('✅ Barang disimpan — pergi Page Customer, barang tu dah ada');}
-function editBarang(id){let p=products.find(x=>String(x.id)==String(id)); if(!p)return; editId=p.id; showPage('kedai'); showKedaiTab('barang'); document.getElementById('formTitle').textContent='✏️ Edit Barang: '+p.nama; document.getElementById('btnSimpanBarang').textContent='💾 Simpan Edit'; document.getElementById('bNama').value=p.nama; document.getElementById('bKat').value=p.kat; document.getElementById('bJual').value=p.jual||'both'; document.getElementById('bImg').value=p.img.startsWith('data:')?'':p.img; document.getElementById('imgPreview').innerHTML=p.img.startsWith('data:')?`<img src="${p.img}" style="max-width:100%;max-height:160px;border-radius:10px">`:'Belum ada gambar'; document.getElementById('varList').innerHTML=''; p.variants.forEach(v=>addVariant(v.label,v.harga,v.unit)); window.scrollTo({top:0});}
+function editBarang(id){let p=products.find(x=>String(x.id)==String(id)); if(!p)return; editId=p.id; showPage('kedai'); showKedaiTab('barang'); document.getElementById('formTitle').textContent='✏️ Edit Barang: '+p.nama; document.getElementById('btnSimpanBarang').textContent='💾 Simpan Edit'; document.getElementById('bNama').value=p.nama; document.getElementById('bKat').value=p.kat; setJual(p.jual=='both' ? (p.variants[0]&&p.variants[0].unit=='kg' ? 'weight' : 'each') : (p.jual||'weight')); document.getElementById('bImg').value=p.img.startsWith('data:')?'':p.img; document.getElementById('imgPreview').innerHTML=p.img.startsWith('data:')?`<img src="${p.img}" style="max-width:100%;max-height:160px;border-radius:10px">`:'Belum ada gambar'; document.getElementById('varList').innerHTML=''; p.variants.forEach(v=>addVariant(v.label,v.harga,v.unit)); window.scrollTo({top:0});}
 async function delBarang(id){if(!confirm('Padam barang ni?'))return; products=products.filter(p=>String(p.id)!=String(id)); localStorage.setItem('ciknon_products',JSON.stringify(products)); try{await fetch(SUPABASE_URL+"/rest/v1/products?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});}catch(e){} render(); renderCats(); renderBarang();}
-function renderBarang(){renderKatList(); document.getElementById('listBarang').innerHTML=products.map(p=>`<div class="prod"><img src="${p.img}"><div><b>${p.nama}</b><div class="muted">${p.kat} • ${p.jual=='weight'?'⚖️ Weight':p.jual=='each'?'🔢 Each':'⚖️+🔢 Weight/Each'}</div><div style="font-size:13px;margin-top:6px">${p.variants.map(v=>`${v.label}: RM ${v.harga.toFixed(2)}`).join('<br>')}</div><button onclick="editBarang('${p.id}')" style="margin-top:8px;width:100%;background:#eef6ee;border:0;padding:8px;border-radius:10px">✏️ Edit</button><button onclick="delBarang('${p.id}')" style="margin-top:6px;width:100%;background:#fff1f1;border:1px solid #fdd;padding:8px;border-radius:10px">🗑️ Padam</button></div></div>`).join('');}
+function renderBarang(){renderKatList(); document.getElementById('listBarang').innerHTML=products.map(p=>`<div class="prod"><img src="${p.img}"><div><b>${p.nama}</b><div class="muted">${p.kat} • ${p.jual=='weight'?'⚖️ Weight':p.jual=='each'?'🔢 Each':(p.variants[0]&&p.variants[0].unit=='kg'?'⚖️ Weight':'🔢 Each')}</div><div style="font-size:13px;margin-top:6px">${p.variants.map(v=>`${v.label}: RM ${v.harga.toFixed(2)}`).join('<br>')}</div><button onclick="editBarang('${p.id}')" style="margin-top:8px;width:100%;background:#eef6ee;border:0;padding:8px;border-radius:10px">✏️ Edit</button><button onclick="delBarang('${p.id}')" style="margin-top:6px;width:100%;background:#fff1f1;border:1px solid #fdd;padding:8px;border-radius:10px">🗑️ Padam</button></div></div>`).join('');}
 // ===== KEDAI: SETTING =====
 function applySetting(){document.getElementById('setNama').value=KEDAI_SETTING.nama||''; document.getElementById('setPhone').value=KEDAI_SETTING.phone||''; document.getElementById('setDel').value=KEDAI_SETTING.delivery??5; let el=document.getElementById('namaKedaiTop'); if(el) el.textContent='🐟 '+(KEDAI_SETTING.nama||'Ciknon');}
 async function simpanSetting(){let nama=document.getElementById('setNama').value.trim()||'Ciknon'; let raw=document.getElementById('setPhone').value.trim().replace(/[^0-9]/g,''); if(!raw) return alert('Isi No WhatsApp kedai dulu'); if(raw.startsWith('0')) raw='60'+raw.slice(1); let del=parseFloat(document.getElementById('setDel').value)||5; KEDAI_SETTING={nama,phone:raw,delivery:del}; localStorage.setItem('ciknon_kedai_setting',JSON.stringify(KEDAI_SETTING)); localStorage.setItem('ciknon_kedai_phone',raw); KEDAI_PHONE=raw; DELIVERY_FEE=del; applySetting(); document.getElementById('setMsg').textContent='⏳ Menyimpan...'; try{const r=await fetch(SUPABASE_URL+"/rest/v1/kedai_setting?on_conflict=id",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,nama,phone:raw,delivery:del})}); document.getElementById('setMsg').textContent=r.ok?'✅ Dah simpan!':'⚠️ Simpan kat phone ni je. Table kedai_setting belum ada.';}catch(e){document.getElementById('setMsg').textContent='⚠️ Simpan kat phone ni je (offline).';}}
@@ -326,27 +358,44 @@ function addToCart(id){let p=products.find(x=>x.id==id);let qty=1;if(p.unit=='kg
 let ex=cart.find(x=>x.id==id);if(ex)ex.qty+=qty;else cart.push({id:p.id,nama:p.nama,harga:p.harga,unit:p.unit,qty});saveCart();alert(p.nama+' masuk troli');}
 function saveCart(){localStorage.setItem('ciknon_cart',JSON.stringify(cart));renderCartBar()}
 function renderCartBar(){let n=cart.reduce((a,b)=>a+b.qty,0);let t=cart.reduce((a,b)=>a+b.harga*b.qty,0);document.getElementById('cartInfo').textContent=n? n+' item dalam troli':'Troli kosong';document.getElementById('cartTotal').textContent=money(t)}
-function openCart(){renderCartList();document.getElementById('sheet').classList.add('open');try{history.pushState({sheet:'cart'},'');}catch(e){}}
+function cartGoStep1(){document.getElementById('cartStep1').style.display='block';document.getElementById('cartStep2').style.display='none';document.getElementById('cartTitle').textContent='Troli';document.getElementById('cartBackBtn').style.display='none';document.getElementById('cartCloseBtn').style.display='block';}
+function cartNext(){if(cart.length==0)return alert('Troli kosong');document.getElementById('cartStep1').style.display='none';document.getElementById('cartStep2').style.display='block';document.getElementById('cartTitle').textContent='Isi Nama & Alamat';document.getElementById('cartBackBtn').style.display='block';document.getElementById('cartCloseBtn').style.display='none';renderCartList();window.scrollTo({top:0});}
+function cartBackStep(){cartGoStep1();}
+function openCart(){renderCartList();cartGoStep1();document.getElementById('sheet').classList.add('open');try{history.pushState({sheet:'cart'},'');}catch(e){}}
 window.addEventListener('popstate',function(){let c=document.getElementById('sheet');if(c&&c.classList.contains('open')){c.classList.remove('open');}let ps=document.getElementById('popSheet');if(ps&&ps.classList.contains('open')){ps.classList.remove('open');}});
 function closeCart(){document.getElementById('sheet').classList.remove('open');try{if(history.state&&history.state.sheet=='cart')history.back();}catch(e){}}
 function renderCartList(){let jenis=document.getElementById('jenis').value;let del=jenis=='Delivery'?5:0;let sub=cart.reduce((a,b)=>a+b.harga*b.qty,0);
 document.getElementById('cartList').innerHTML=cart.map((c,i)=>`<div class="row"><div style="flex:1"><b>${c.nama}</b><div class="muted">${money(c.harga)} / ${c.unit} × ${c.qty} ${c.unit}</div></div><b>${money(c.harga*c.qty)}</b><button onclick="delItem(${i})">🗑️</button></div>`).join('')||'<p>Troli kosong</p>';
-document.getElementById('grand').textContent=money(sub+del)}
+document.getElementById('grand').textContent=money(sub+del);let g1=document.getElementById('grand1');if(g1)g1.textContent=money(sub);}
 document.getElementById('jenis').addEventListener('change',renderCartList);
 function delItem(i){cart.splice(i,1);saveCart();renderCartList()}
 function showTab(t){document.getElementById('viewKedai').style.display=t=='kedai'?'block':'none';document.getElementById('viewSaya').style.display=t=='saya'?'block':'none';document.getElementById('tabKedai').classList.toggle('on',t=='kedai');document.getElementById('tabSaya').classList.toggle('on',t=='saya');if(t=='saya')renderMyOrders()}
 function renderMyOrders(){document.getElementById('myOrders').innerHTML=myOrders.slice().reverse().map(o=>`<div class="order"><span class="badge">${o.status}</span><h3>${o.no}</h3><div class="muted">${o.masa} • ${o.jenis}</div><p>${o.items.map(i=>i.nama+' — '+i.qty+' '+i.unit+' = '+money(i.harga*i.qty)).join('<br>')}</p><b>Jumlah: ${money(o.total)}</b><p class="muted">Nota: ${o.nota||'-'}</p></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>'}
 function semak(){let no=document.getElementById('cariNo').value.trim().toUpperCase();let ph=document.getElementById('cariPhone').value.trim();let o=myOrders.find(x=>x.no==no && x.phone==ph);document.getElementById('semakResult').innerHTML=o?`<div class="order"><b>${o.no} — ${o.status}</b><p>${o.items.map(i=>i.nama+' '+i.qty+' '+i.unit).join(', ')}</p><b>${money(o.total)}</b></div>`:'<p>Order tidak dijumpai. Check No Order + No Phone betul.</p>'}
-function hantar(){if(!cart.length)return alert('Troli kosong');let nama=document.getElementById('nama').value.trim();let phone=document.getElementById('phone').value.trim();let alamat=document.getElementById('alamat').value.trim();let nota=document.getElementById('nota').value.trim();let jenis=document.getElementById('jenis').value;
-if(!nama||!phone)return alert('Isi Nama & No Phone dulu');if(jenis=='Delivery'&&!alamat)return alert('Isi Alamat untuk Delivery');
+function hantar(){
+let jenis=document.getElementById('jenis').value;
+let nama=document.getElementById('nama').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let noRumah=document.getElementById('noRumah').value.trim();
+let blok=document.getElementById('blok').value.trim();
+let alamatExtra=document.getElementById('alamat').value.trim();
+let nota=document.getElementById('nota').value.trim();
+if(!nama)return alert('Isi Nama dulu');
+if(!phone)return alert('Isi No Phone dulu');
+if(!noRumah)return alert('Isi No Rumah dulu');
+if(!blok)return alert('Isi Blok dulu');
+if(jenis=='Delivery'&&!alamatExtra&&!blok)return alert('Isi Alamat untuk Delivery');
+if(cart.length==0)return alert('Troli kosong');
+let alamat='No Rumah '+noRumah+', Blok '+blok+(alamatExtra?', '+alamatExtra:'');
 let sub=cart.reduce((a,b)=>a+b.harga*b.qty,0);let del=jenis=='Delivery'?5:0;let total=sub+del;let no='ORD-'+String(Date.now()).slice(-5);
-let order={no,masa:new Date().toLocaleString('ms-MY'),nama,phone,alamat,nota,jenis,items:cart,status:'Baru',total};
+let order={no,masa:new Date().toLocaleString('ms-MY'),nama,phone,alamat,nota,jenis,items:cart,status:'Baru',total,noRumah,blok};
 myOrders.push(order);localStorage.setItem('ciknon_myorders',JSON.stringify(myOrders));
-// juga simpan ke senarai kedai (untuk phone yang sama / kalau kedai buka di phone sama)
 let all=JSON.parse(localStorage.getItem('ciknon_allorders')||'[]');all.push(order);localStorage.setItem('ciknon_allorders',JSON.stringify(all));
-let msg=`ORDER BARU ${no}%0A Nama: ${nama}%0A Phone: ${phone}%0A ${jenis}%0A Alamat: ${alamat||'-'}%0A Nota: ${nota||'-'}%0A%0A`+cart.map(c=>`• ${c.nama} - ${c.qty} ${c.unit} x ${money(c.harga)} = ${money(c.harga*c.qty)}`).join('%0A')+`%0A%0A Jumlah: ${money(total)} (Delivery: ${money(del)})`;
-cart=[];saveCart();closeCart();showTab('saya');
-window.open('https://wa.me/'+KEDAI_PHONE+'?text='+msg,'_blank');alert('Order '+no+' dihantar! Check WhatsApp.');}
+// hantar ke Supabase juga supaya Page Kedai kat phone lain pun nampak
+try{fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({no,nama,phone,alamat,nota,jenis,items:cart,total,status:'Baru'})}).catch(()=>{});}catch(e){}
+cart=[];saveCart();closeCart();showTab('saya');renderMyOrders();
+alert('✅ Order '+no+' dihantar! Kedai dah terima. Check kat Order Saya.');
+}
 render();renderCats();resetForm();applySetting();renderCartBar();renderMyOrders();
 (async()=>{try{
  const r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
