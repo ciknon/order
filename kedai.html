@@ -20,7 +20,7 @@
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
 </style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kedai MZZ — Page Kedai</title>
+<title>Ciknon — Page Kedai</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f2f0;color:#111}
@@ -47,7 +47,7 @@
 .muted{color:#666;font-size:13px}.live{color:#4ade80;font-size:12px}
 input[type=text],input[type=number]{width:100%}
 </style></head><body>
-<div class="top"><h1>🐟 Kedai MZZ <span class="live">● LIVE</span></h1><p>Page kedai — jangan share link ni kat customer. Link customer: ciknon.github.io/order/</p>
+<div class="top"><h1 id="namaKedaiTop">🐟 Ciknon <span class="live">● LIVE</span></h1><p>Page kedai — jangan share link ni kat customer. Link customer: ciknon.github.io/order/</p>
 <p id="conn" class="muted" style="color:#d1f0d1">Menyambung ke Supabase…</p></div>
 
 <div class="stats">
@@ -74,26 +74,20 @@ input[type=text],input[type=number]{width:100%}
 <button class="primary" style="margin-top:10px" onclick="addBarang()">+ Tambah Barang</button></div>
 <div id="listBarang" class="grid2" style="padding:0 14px"></div></div>
 
-<div id="vSet" style="display:none"><div class="card"><h3>Setting Supabase</h3>
-<p class="muted">Supabase URL dah set: <b>jqafaqviyhxfuresftfa.supabase.co</b><br>
-Kena paste <b>anon key</b> dalam file <b>index.html</b> &amp; <b>kedai.html</b> kat line SUPABASE_ANON_KEY.<br>
-Ambil kat: Supabase Dashboard → Settings → API → anon public key.<br>
-Lepas paste, upload balik dua-dua file ke GitHub.</p>
-<p><b>SQL untuk buat table (jalankan sekali kat Supabase → SQL Editor):</b></p>
-<pre style="background:#111;color:#7CFC9A;padding:12px;border-radius:12px;overflow:auto;font-size:12px">create table if not exists orders (
-  id bigint generated always as identity primary key,
-  no text, nama text, phone text, alamat text, nota text,
-  jenis text, items jsonb, total numeric, status text default 'Baru',
-  created_at timestamptz default now()
-);
-alter table orders enable row level security;
-create policy "baca semua" on orders for select using (true);
-create policy "tambah order" on orders for insert with check (true);
-create policy "update order" on orders for update using (true);
-create policy "padam order" on orders for delete using (true);</pre>
-<p class="muted">Link customer: <b>https://ciknon.github.io/order/</b><br>Link kedai: <b>https://ciknon.github.io/order/kedai.html</b></p>
+<div id="vSet" style="display:none"><div class="card"><h3>⚙️ Setting Kedai</h3>
+<p class="muted">Tukar kat sini je. Customer akan terus guna nombor baru ni.</p>
+<label style="display:block;margin:12px 0 4px">Nama Kedai</label>
+<input id="setNama" placeholder="cth: Ciknon" style="width:100%">
+<label style="display:block;margin:12px 0 4px">No WhatsApp Kedai *</label>
+<input id="setPhone" placeholder="cth: 013-xxxxxxx" style="width:100%">
+<p class="muted" style="font-size:12px">Tulis macam biasa, 01X-XXXXXXX. Sistem auto tukar jadi 60... untuk WhatsApp.</p>
+<label style="display:block;margin:12px 0 4px">Caj Delivery (RM)</label>
+<input id="setDel" type="number" step="0.01" placeholder="5" style="width:100%">
+<button class="primary" style="margin-top:14px" onclick="simpanSetting()">💾 Simpan Setting</button>
+<p id="setMsg" class="muted"></p>
+</div><div class="card"><h3>Link</h3>
+<p class="muted">Link customer (share kat customer):<br><b>https://ciknon.github.io/order/</b><br><br>Link kedai (jangan share):<br><b>https://ciknon.github.io/order/kedai.html</b></p>
 </div></div>
-
 <audio id="beep" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
 <script>
 const SUPABASE_URL="https://jqafaqviyhxfuresftfa.supabase.co";
@@ -105,6 +99,48 @@ let orders=[], products=JSON.parse(localStorage.getItem('mzz_products')||'null')
 {id:'selar',nama:'Ikan Selar',harga:10,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=80'},
 {id:'udang',nama:'Udang',harga:28,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=800&q=80'}];
 let bunyi=true, seen=new Set();
+
+let KEDAI_SETTING = JSON.parse(localStorage.getItem('mzz_kedai_setting')||'{"nama":"Ciknon","phone":"60123456789","delivery":5}');
+function applySetting(){
+  document.getElementById('namaKedaiTop').textContent = '🐟 ' + (KEDAI_SETTING.nama||'Ciknon');
+  document.title = (KEDAI_SETTING.nama||'Ciknon') + ' — Page Kedai';
+  document.getElementById('setNama').value = KEDAI_SETTING.nama||'';
+  document.getElementById('setPhone').value = KEDAI_SETTING.phone||'';
+  document.getElementById('setDel').value = KEDAI_SETTING.delivery ?? 5;
+}
+async function simpanSetting(){
+  let nama = document.getElementById('setNama').value.trim() || 'Ciknon';
+  let raw = document.getElementById('setPhone').value.trim().replace(/[^0-9]/g,'');
+  if(!raw) return alert('Isi No WhatsApp kedai dulu');
+  if(raw.startsWith('0')) raw = '60' + raw.slice(1);
+  let del = parseFloat(document.getElementById('setDel').value) || 5;
+  KEDAI_SETTING = {nama, phone: raw, delivery: del};
+  localStorage.setItem('mzz_kedai_setting', JSON.stringify(KEDAI_SETTING));
+  localStorage.setItem('mzz_kedai_phone', raw);
+  applySetting();
+  document.getElementById('setMsg').textContent = '⏳ Menyimpan...';
+  // cuba simpan ke Supabase supaya phone customer pun dapat nombor baru - kalau table kedai_setting belum ada, buat kat SQL bawah
+  if(USE_SUPABASE){
+    try{
+      const r = await fetch(SUPABASE_URL + "/rest/v1/kedai_setting?on_conflict=id", {method:"POST",
+        headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},
+        body: JSON.stringify({id:1, nama, phone: raw, delivery: del})});
+      document.getElementById('setMsg').textContent = r.ok ? '✅ Dah simpan! Customer akan guna nombor baru ni.' : '⚠️ Simpan kat phone ni je. Table kedai_setting belum ada kat Supabase - jalankan SQL kat bawah.';
+    }catch(e){ document.getElementById('setMsg').textContent = '⚠️ Simpan kat phone ni je (offline).'; }
+  } else {
+    document.getElementById('setMsg').textContent = '✅ Dah simpan kat phone ni.';
+  }
+}
+async function loadSettingDariSupabase(){
+  if(!USE_SUPABASE) return;
+  try{
+    const r = await fetch(SUPABASE_URL + "/rest/v1/kedai_setting?select=*&id=eq.1", {headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
+    if(!r.ok) return;
+    const d = await r.json();
+    if(d && d[0]){ KEDAI_SETTING = {nama: d[0].nama||KEDAI_SETTING.nama, phone: d[0].phone||KEDAI_SETTING.phone, delivery: d[0].delivery ?? KEDAI_SETTING.delivery}; localStorage.setItem('mzz_kedai_setting', JSON.stringify(KEDAI_SETTING)); }
+  }catch(e){}
+}
+
 function show(t){['vOrder','vBarang','vSet'].forEach(id=>document.getElementById(id).style.display='none');
 document.getElementById(t=='order'?'vOrder':t=='barang'?'vBarang':'vSet').style.display='block';
 ['tOrder','tBarang','tSet'].forEach(id=>document.getElementById(id).classList.remove('on'));
@@ -154,7 +190,8 @@ function renderOrders(){
 async function setStatus(no,s){
   if(USE_SUPABASE){await sb.from('orders').update({status:s}).eq('no',no);}
   else{let l=JSON.parse(localStorage.getItem('mzz_allorders')||'[]');let o=l.find(x=>x.no==no);if(o)o.status=s;localStorage.setItem('mzz_allorders',JSON.stringify(l));}
-  loadOrders();
+  loadSettingDariSupabase().then(()=>{applySetting();});
+loadOrders();
 }
 async function delOrder(no){if(!confirm('Padam '+no+'?'))return;
   if(USE_SUPABASE){await sb.from('orders').delete().eq('no',no);}else{localStorage.setItem('mzz_allorders',JSON.stringify(JSON.parse(localStorage.getItem('mzz_allorders')||'[]').filter(x=>x.no!=no)));}
