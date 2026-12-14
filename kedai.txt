@@ -1,0 +1,168 @@
+<html lang="ms"><style>* { -webkit-text-size-adjust: 109.00000000000001% !important; }</style><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kedai MZZ — Page Kedai</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f2f0;color:#111}
+.top{background:linear-gradient(135deg,#0f7a3d,#0a5c2e);color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0;opacity:.85;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}
+.stat{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:#666}
+.tabs{display:flex;gap:8px;padding:0 14px}.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#fff;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer}
+.tabs button.on{background:#111;color:#fff}
+.controls{display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap}select,input,textarea{padding:11px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#fff}
+.controls select{flex:1}.controls button{padding:11px 14px;border-radius:12px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.newdot{animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
+.order{background:#fff;margin:0 14px 14px;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07);border-left:6px solid #ffc107}
+.order.siap{border-left-color:#0f7a3d}.order.selesai{border-left-color:#999;opacity:.85}
+.head{display:flex;justify-content:space-between;align-items:flex-start}.badge{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#fff3cd}
+.badge.Sediakan{background:#cfe8ff}.badge.Siap{background:#d1f0d1}.badge.Selesai{background:#e5e5e5}
+.item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #eee;font-size:14px}
+.btnrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btnrow button{flex:1;padding:11px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+.wa{background:#25D366;color:#fff}.call{background:#111;color:#fff}.del{background:#fff1f1;color:#c00;border:1px solid #fdd!important}
+.statusbtn{background:#eef6ee}.card{background:#fff;margin:0 14px 14px;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prod{border:1px solid #eee;border-radius:14px;overflow:hidden}.prod img{width:100%;height:100px;object-fit:cover}.prod div{padding:10px}
+.primary{background:#0f7a3d;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:800;width:100%}
+.muted{color:#666;font-size:13px}.live{color:#4ade80;font-size:12px}
+input[type=text],input[type=number]{width:100%}
+</style></head><body>
+<div class="top"><h1>🐟 Kedai MZZ <span class="live">● LIVE</span></h1><p>Page kedai — jangan share link ni kat customer. Link customer: ciknon.github.io/order/</p>
+<p id="conn" class="muted" style="color:#d1f0d1">⚠️ Anon key belum paste — tunjuk order dari browser ni sahaja. Paste key kat Setting.</p></div>
+
+<div class="stats">
+<div class="stat"><b id="sBaru">0</b><span>Order Baru</span></div>
+<div class="stat"><b id="sHari">0</b><span>Order Hari Ini</span></div>
+<div class="stat"><b id="sJual">RM 0.00</b><span>Jualan Hari Ini</span></div>
+<div class="stat"><b id="sSemua">0</b><span>Semua Order</span></div>
+</div>
+
+<div class="tabs"><button id="tOrder" class="on" onclick="show('order')">📦 Order</button><button id="tBarang" onclick="show('barang')">🛒 Barang</button><button id="tSet" onclick="show('set')">⚙️ Setting</button></div>
+
+<div id="vOrder">
+<div class="controls"><select id="fStatus" onchange="renderOrders()"><option>Semua</option><option>Baru</option><option>Sediakan</option><option>Siap</option><option>Selesai</option></select>
+<button onclick="loadOrders()">🔄 Refresh</button><button onclick="toggleBunyi()" id="bunyiBtn">🔔 Bunyi: ON</button></div>
+<div id="orders"><p style="padding:0 14px">Belum ada order.</p></div>
+</div>
+
+<div id="vBarang" style="display:none">
+<div class="card"><h3 style="margin:0 0 10px">+ Tambah Barang Baru</h3>
+<input id="bNama" placeholder="Nama barang — cth: Ikan Pari"><input id="bHarga" type="number" step="0.01" placeholder="Harga RM" style="margin-top:8px">
+<select id="bUnit" style="margin-top:8px;width:100%"><option value="kg">per kg</option><option value="unit">per unit / ekor</option><option value="ikat">per ikat</option><option value="papan">per papan</option></select>
+<select id="bKat" style="margin-top:8px;width:100%"><option>Ikan Hari Ini</option><option>Sayur</option><option>Barang Basah</option><option>Barang Kering</option></select>
+<input id="bImg" placeholder="Link gambar (optional)" style="margin-top:8px">
+<button class="primary" style="margin-top:10px" onclick="addBarang()">+ Tambah Barang</button></div>
+<div id="listBarang" class="grid2" style="padding:0 14px"></div></div>
+
+<div id="vSet" style="display:none"><div class="card"><h3>Setting Supabase</h3>
+<p class="muted">Supabase URL dah set: <b>jqafaqviyhxfuresftfa.supabase.co</b><br>
+Kena paste <b>anon key</b> dalam file <b>index.html</b> &amp; <b>kedai.html</b> kat line SUPABASE_ANON_KEY.<br>
+Ambil kat: Supabase Dashboard → Settings → API → anon public key.<br>
+Lepas paste, upload balik dua-dua file ke GitHub.</p>
+<p><b>SQL untuk buat table (jalankan sekali kat Supabase → SQL Editor):</b></p>
+<pre style="background:#111;color:#7CFC9A;padding:12px;border-radius:12px;overflow:auto;font-size:12px">create table if not exists orders (
+  id bigint generated always as identity primary key,
+  no text, nama text, phone text, alamat text, nota text,
+  jenis text, items jsonb, total numeric, status text default 'Baru',
+  created_at timestamptz default now()
+);
+alter table orders enable row level security;
+create policy "baca semua" on orders for select using (true);
+create policy "tambah order" on orders for insert with check (true);
+create policy "update order" on orders for update using (true);
+create policy "padam order" on orders for delete using (true);</pre>
+<p class="muted">Link customer: <b>https://ciknon.github.io/order/</b><br>Link kedai: <b>https://ciknon.github.io/order/kedai.html</b></p>
+</div></div>
+
+<audio id="beep" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+<script>
+const SUPABASE_URL="https://jqafaqviyhxfuresftfa.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj";
+const USE_SUPABASE=SUPABASE_ANON_KEY!=="sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj";
+let sb=null; if(USE_SUPABASE){ sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); }
+let orders=[], products=JSON.parse(localStorage.getItem('mzz_products')||'null')||[
+{id:'kembung',nama:'Ikan Kembung',harga:12,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=80'},
+{id:'selar',nama:'Ikan Selar',harga:10,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=80'},
+{id:'udang',nama:'Udang',harga:28,unit:'kg',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=800&q=80'}];
+let bunyi=true, seen=new Set();
+function show(t){['vOrder','vBarang','vSet'].forEach(id=>document.getElementById(id).style.display='none');
+document.getElementById(t=='order'?'vOrder':t=='barang'?'vBarang':'vSet').style.display='block';
+['tOrder','tBarang','tSet'].forEach(id=>document.getElementById(id).classList.remove('on'));
+document.getElementById(t=='order'?'tOrder':t=='barang'?'tBarang':'tSet').classList.add('on');
+if(t=='barang')renderBarang(); if(t=='order')renderOrders();}
+function toggleBunyi(){bunyi=!bunyi;document.getElementById('bunyiBtn').textContent=bunyi?'🔔 Bunyi: ON':'🔕 Bunyi: OFF'}
+async function loadOrders(){
+  document.getElementById('conn').textContent=USE_SUPABASE?'● Sambung Supabase — LIVE':'⚠️ Anon key belum paste — tunjuk order dari browser ni sahaja. Paste key kat Setting.';
+  if(USE_SUPABASE){
+    const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(100);
+    if(error){document.getElementById('conn').textContent='❌ Supabase error: '+error.message; return;}
+    orders=(data||[]).map(o=>({no:o.no,nama:o.nama,phone:o.phone,alamat:o.alamat,nota:o.nota,jenis:o.jenis,items:o.items,total:Number(o.total),status:o.status,masa:new Date(o.created_at).toLocaleString('ms-MY'),id:o.id}));
+  } else {
+    orders=JSON.parse(localStorage.getItem('mzz_allorders')||'[]');
+  }
+  // beep kalau ada order baru
+  let baru=orders.filter(o=>o.status=='Baru'&&!seen.has(o.no));
+  if(baru.length&&seen.size>0&&bunyi){document.getElementById('beep').play().catch(()=>{})}
+  orders.forEach(o=>seen.add(o.no));
+  renderOrders();
+}
+function renderOrders(){
+  let f=document.getElementById('fStatus').value;
+  let list=orders.filter(o=>f=='Semua'||o.status==f);
+  let hari=new Date().toDateString();
+  let hariIni=orders.filter(o=>new Date(o.masa).toDateString()==hari||o.masa.includes(new Date().toLocaleDateString('ms-MY')));
+  document.getElementById('sBaru').textContent=orders.filter(o=>o.status=='Baru').length;
+  document.getElementById('sHari').textContent=hariIni.length;
+  document.getElementById('sJual').textContent='RM '+hariIni.reduce((a,b)=>a+b.total,0).toFixed(2);
+  document.getElementById('sSemua').textContent=orders.length;
+  document.getElementById('orders').innerHTML=list.map(o=>`
+  <div class="order ${o.status=='Siap'?'siap':o.status=='Selesai'?'selesai':''}">
+    <div class="head"><div><b style="font-size:18px">${o.no}</b><div class="muted">${o.masa} • ${o.jenis}</div></div><span class="badge ${o.status}">${o.status=='Baru'?'🆕 BARU':o.status}</span></div>
+    <p><b style="font-size:17px">${o.nama}</b><br>${o.phone}<br>${o.alamat||'-'}<br><i>Nota: ${o.nota||'-'}</i></p>
+    ${o.items.map(i=>`<div class="item"><span>${i.nama} — ${i.qty} ${i.unit}</span><b>RM ${(i.harga*i.qty).toFixed(2)}</b></div>`).join('')}
+    <div style="display:flex;justify-content:space-between;margin-top:10px"><b>Jumlah</b><b style="font-size:18px;color:#0f7a3d">RM ${Number(o.total).toFixed(2)}</b></div>
+    <div class="btnrow">
+      <button class="statusbtn" onclick="setStatus('${o.no}','Sediakan')">👨‍🍳 Sediakan</button>
+      <button class="statusbtn" onclick="setStatus('${o.no}','Siap')">✅ Siap</button>
+      <button class="statusbtn" onclick="setStatus('${o.no}','Selesai')">🏁 Selesai</button>
+    </div><div class="btnrow">
+      <a style="flex:1" href="https://wa.me/${(o.phone||'').replace(/[^0-9]/g,'')}" target="_blank"><button class="wa" style="width:100%">💬 WhatsApp</button></a>
+      <a style="flex:1" href="tel:${o.phone}"><button class="call" style="width:100%">📞 Call</button></a>
+      <button class="del" onclick="delOrder('${o.no}')">🗑️</button>
+    </div></div>`).join('')||'<p style="padding:0 14px">Belum ada order.</p>';
+}
+async function setStatus(no,s){
+  if(USE_SUPABASE){await sb.from('orders').update({status:s}).eq('no',no);}
+  else{let l=JSON.parse(localStorage.getItem('mzz_allorders')||'[]');let o=l.find(x=>x.no==no);if(o)o.status=s;localStorage.setItem('mzz_allorders',JSON.stringify(l));}
+  loadOrders();
+}
+async function delOrder(no){if(!confirm('Padam '+no+'?'))return;
+  if(USE_SUPABASE){await sb.from('orders').delete().eq('no',no);}else{localStorage.setItem('mzz_allorders',JSON.stringify(JSON.parse(localStorage.getItem('mzz_allorders')||'[]').filter(x=>x.no!=no)));}
+  loadOrders();}
+function renderBarang(){document.getElementById('listBarang').innerHTML=products.map((p,i)=>`<div class="prod"><img src="${p.img}"><div><b>${p.nama}</b><div class="muted">RM ${p.harga} / ${p.unit} • ${p.kat}</div><button onclick="delBarang(${i})" style="margin-top:8px;width:100%">Padam</button></div></div>`).join('')}
+function addBarang(){let nama=document.getElementById('bNama').value.trim();let harga=parseFloat(document.getElementById('bHarga').value);if(!nama||!harga)return alert('Isi nama & harga');products.push({id:'p'+Date.now(),nama,harga,unit:document.getElementById('bUnit').value,kat:document.getElementById('bKat').value,img:document.getElementById('bImg').value||'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80'});localStorage.setItem('mzz_products',JSON.stringify(products));renderBarang();alert('Barang ditambah — customer akan nampak bila refresh')}
+function delBarang(i){if(!confirm('Padam?'))return;products.splice(i,1);localStorage.setItem('mzz_products',JSON.stringify(products));renderBarang()}
+loadOrders();
+if(USE_SUPABASE){ sb.channel('orders-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'orders'},()=>loadOrders()).subscribe(); setInterval(loadOrders,15000); }
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+</body></html>
