@@ -108,7 +108,7 @@ const DEFAULT_PRODUCTS=[
 // ===== SUPABASE - TUKAR KAT SINI =====
 const SUPABASE_URL = "https://jqafaqviyhxfuresftfa.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj"; // Settings > API > anon public key di Supabase
-const USE_SUPABASE = SUPABASE_ANON_KEY !== "sb_publishable_jaZq1UrO0ptvK8370IZGiA_t4BBc5Zj";
+const USE_SUPABASE = SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.length > 20;
 async function supaInsertOrder(order){
   if(!USE_SUPABASE) return false;
   try{
