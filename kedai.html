@@ -94,7 +94,24 @@ let orders=[];
 let products=JSON.parse(localStorage.getItem('mzz_products')||'null')||[
 {id:'kembung',nama:'Ikan Kembung',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=80',variants:[{label:'1 kg',harga:12,unit:'kg'}],jual:'weight'},
 {id:'selar',nama:'Ikan Selar',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=80',variants:[{label:'1 kg',harga:10,unit:'kg'}],jual:'weight'},
-{id:'telur',nama:'Telur Gred B',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800&q=80',variants:[{label:'1 biji',harga:0.45,unit:'biji'},{label:'10 biji',harga:4.5,unit:'biji'},{label:'1 papan (30 biji)',harga:13.5,unit:'papan'}],jual:'each'},
+{id:'cencaru',nama:'Ikan Cencaru',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=800&q=80',variants:[{label:'1 kg',harga:9,unit:'kg'}],jual:'weight'},
+{id:'pari',nama:'Ikan Pari',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=80',variants:[{label:'1 kg',harga:16,unit:'kg'}],jual:'weight'},
+{id:'siakap',nama:'Ikan Siakap',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800&q=80',variants:[{label:'1 ekor',harga:14,unit:'ekor'},{label:'1 kg',harga:18,unit:'kg'}],jual:'both'},
+{id:'udang',nama:'Udang',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=800&q=80',variants:[{label:'1 kg',harga:28,unit:'kg'}],jual:'weight'},
+{id:'sotong',nama:'Sotong',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1559742811-822873691df8?w=800&q=80',variants:[{label:'1 kg',harga:24,unit:'kg'}],jual:'weight'},
+{id:'kerang',nama:'Kerang',kat:'Ikan Hari Ini',img:'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=800&q=80',variants:[{label:'1 kg',harga:8,unit:'kg'}],jual:'weight'},
+{id:'ayam',nama:'Ayam',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=800&q=80',variants:[{label:'1 ekor',harga:12,unit:'ekor'},{label:'1 kg',harga:9.50,unit:'kg'}],jual:'both'},
+{id:'telur',nama:'Telur Gred B',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800&q=80',variants:[{label:'1 biji',harga:0.45,unit:'biji'},{label:'5 biji',harga:2.00,unit:'biji'},{label:'10 biji',harga:4.00,unit:'biji'},{label:'15 biji',harga:6.00,unit:'biji'},{label:'1 papan (30 biji)',harga:12.00,unit:'papan'}],jual:'each'},
+{id:'daging',nama:'Daging Lembu',kat:'Barang Basah',img:'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=800&q=80',variants:[{label:'1 kg',harga:38,unit:'kg'}],jual:'weight'},
+{id:'bayam',nama:'Bayam',kat:'Sayur',img:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=800&q=80',variants:[{label:'1 ikat',harga:3,unit:'ikat'}],jual:'each'},
+{id:'sawi',nama:'Sawi',kat:'Sayur',img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80',variants:[{label:'1 ikat',harga:2.50,unit:'ikat'},{label:'1 kg',harga:5,unit:'kg'}],jual:'both'},
+{id:'brokoli',nama:'Brokoli',kat:'Sayur',img:'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=800&q=80',variants:[{label:'1 kg',harga:8,unit:'kg'}],jual:'weight'},
+{id:'kobis',nama:'Bunga Kobis',kat:'Sayur',img:'https://images.unsplash.com/photo-1566842600175-97dca489844f?w=800&q=80',variants:[{label:'1 kg',harga:7,unit:'kg'}],jual:'weight'},
+{id:'tomato',nama:'Tomato',kat:'Sayur',img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800&q=80',variants:[{label:'1 kg',harga:6,unit:'kg'}],jual:'weight'},
+{id:'cili',nama:'Cili Merah',kat:'Sayur',img:'https://images.unsplash.com/photo-1583119912267-cc97c911e416?w=800&q=80',variants:[{label:'1 kg',harga:12,unit:'kg'}],jual:'weight'},
+{id:'bawang',nama:'Bawang Merah',kat:'Barang Kering',img:'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=800&q=80',variants:[{label:'1 kg',harga:7,unit:'kg'}],jual:'weight'},
+{id:'beras',nama:'Beras 10kg',kat:'Barang Kering',img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80',variants:[{label:'1 pack 10kg',harga:32,unit:'pack'},{label:'1 kg',harga:3.50,unit:'kg'}],jual:'each'},
+{id:'minyak',nama:'Minyak Masak 5kg',kat:'Barang Kering',img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&q=80',variants:[{label:'1 botol 5kg',harga:28,unit:'botol'}],jual:'each'},
 ];
 let bunyi=true,seen=new Set(),editId=null,imgData='';
 let KEDAI_SETTING=JSON.parse(localStorage.getItem('mzz_kedai_setting')||'{"nama":"Ciknon","phone":"60123456789","delivery":5}');
